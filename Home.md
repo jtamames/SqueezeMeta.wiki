@@ -44,6 +44,11 @@ We load the table in STAMP, and select the comparison between two samples using 
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/phylohisto.png)
 
-We see how at lower temperatures, three phyla are abundant (Proteobacteria, Chloroflexi and Cyanobacteria), while at higher temperatures the phyla Chloroflexi is clearly dominant, and Cyanobacteria keeps its importance, with similar numbers at both temperatures
+We see how at lower temperatures, three phyla are abundant (Proteobacteria, Chloroflexi and Cyanobacteria), while at higher temperatures the phyla Chloroflexi is clearly dominant, and Cyanobacteria keeps its importance, with similar numbers at both temperatures.
+The comparison of the RNA datasets at the same temperatures show very interesting differences:
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/phylorna.png)
+
+We can see how the activity is focused in the members of the phyla Chloroflexi at high temperatures, and Cyanobacteria at lower ones. We then can envision a microbiome structure in which members of these two dominant phyla are present at the whole range of temperatures in the mat, but they are active at a pàrticular range of temperatures, in the cooler parts of the mat for Cyanobacteria, and in the hotter ones for Chloroflexi.
+
+Next, we can perform a similar analysis focusing in the functions instead of the taxa. The question here could be: which functions are active and which ones are more active at different temperatures?
