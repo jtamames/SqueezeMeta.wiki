@@ -19,5 +19,6 @@ Let us do it. First, we create a samples file specifying all our datasets:
 
 Then we run SqueezeMeta in merged mode:
 
-``/media/mcm/jtamames/squeezeM/repo/SqueezeM/scripts/SqueezeMeta.pl -m merged -s Huinay.samples -f . -p Huinay_merged -c 20
-0 --nopfam --nobins``
+``/media/mcm/jtamames/squeezeM/repo/SqueezeM/scripts/SqueezeMeta.pl -m merged -s Huinay.samples -f /dir/to/fastq -p test_merged -c 200 --nopfam --nobins``
+
+Notice that I set the minimum contig length to 200 to get as much contigs as possible (this is especially important when working with metatranscriptomes). I also skipped the pfam annotations and the binning steps, since it is not the subject of this tutorial.
