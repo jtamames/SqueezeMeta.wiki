@@ -21,7 +21,7 @@ Then we run SqueezeMeta in merged mode:
 
 ``/media/mcm/jtamames/squeezeM/repo/SqueezeM/scripts/SqueezeMeta.pl -m merged -s Huinay.samples -f /dir/to/fastq -p test_merged -c 200 --nopfam --nobins``
 
-Notice that I set the minimum contig length to 200 to get as much contigs as possible (this is especially important when working with metatranscriptomes). I also skipped the pfam annotations and the binning steps, since it is not the subject of this tutorial.
+Notice that we set the minimum contig length to 200 to get as much contigs as possible (this is especially important when working with metatranscriptomes). We also skipped the pfam annotations and the binning steps, since it is not the subject of this tutorial.
 
 Let's start checking the mapping percentage, that is, how many reads we could map back to the contigs. This will give us an idea of the goodness of our assembly, or better, how well our assembly represents the diversity found in the individual samples. We can find this information in the results' file 09.\<project\>.mappingstat: 
 
@@ -39,6 +39,11 @@ From that file, we can easily extract a phylogenetic profile for each sample. We
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/phyloprofile2.png)
 
-Notice that we are introducing raw counts for the analysis, since STAMP will normalize the data accordingly. 
+Notice that we are introducing raw counts for the analysis, since STAMP will normalize the data itself. 
+We load the table in STAMP, and select the comparison between two samples using G-test with Yates + Fisher, to discover the significant differences between both. We first addressed the differences between temperatures, comparing the 44 and 66ºC samples. The results are shown in the histogram below:
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/phylohisto.png)
+
+We see how at lower temperatures, three phyla are abundant (Proteobacteria, Chloroflexi and Cyanobacteria), while at higher temperatures the phyla Chloroflexi is clearly dominant, and Cyanobacteria keeps its importance, with similar numbers at both temperatures
+
+![](https://github.com/jtamames/SqueezeM/blob/images/phylorna.png)
