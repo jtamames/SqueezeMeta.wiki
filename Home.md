@@ -33,7 +33,7 @@ In this tutorial, we will use the wonderful STAMP software for the statistical a
 
 We can inspect the differences in phylogenetic composition between the different datasets using the results in the file 10.\<project\>.mcount. This file counts how many reads and bases were assigned to each taxa in each sample, and it looks like this:
 
-![](https://github.com/jtamames/SqueezeM/blob/images/mcount2.png)
+![](https://github.com/jtamames/SqueezeM/blob/images/mcount3.png)
 
 From that file, we can easily extract a phylogenetic profile for each sample. We choose the phylum level for making the analysis. The resulting table is like this:
 
