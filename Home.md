@@ -14,4 +14,3 @@ A solution would be to recover the transcripts that were not mapped, assemble th
 We will use the merge mode to assemble all data sets separately, and then merging together in a single dataset. In this way, we will have a single dataset as a result, where contigs will come from either the metagenomes and the metatranscriptomes, and contigs that were present in more than one dataset will be detected and merged (We are preparing a more sophisticated approach that we expect to improve results even better, where we will co-assemble metagenomes and metatrancriptomes separately, and then we will merged both datasets)
 
 Let us do it. First, we will create a samples file specifying all our datasets:
-![](file://home/tamames/temp/m1.png)
