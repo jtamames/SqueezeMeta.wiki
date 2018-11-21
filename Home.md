@@ -40,7 +40,7 @@ From that file, we can easily extract a phylogenetic profile for each sample. We
 ![](https://github.com/jtamames/SqueezeM/blob/images/phyloprofile2.png)
 
 Notice that we are introducing raw counts for the analysis, since STAMP will normalize the data itself. 
-We load the table in STAMP, and select the comparison between two samples using G-test with Yates + Fisher, to discover the significant differences between both. We first addressed the differences between temperatures, comparing the 44 and 66ºC samples. The results are shown in the histogram below:
+We load the table in STAMP, and select the comparison between two samples using G-test with Yates + Fisher, correcting for multiple testing with Benjamini-Hochberg FDR, to discover the significant differences between both. We first addressed the differences between temperatures, comparing the 44 and 66ºC samples. The results are shown in the histogram below:
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/phylohisto.png)
 
@@ -52,3 +52,8 @@ The comparison of the RNA datasets at the same temperatures show very interestin
 We can see how the activity is focused in the members of the phyla Chloroflexi at high temperatures, and Cyanobacteria at lower ones. We then can envision a microbiome structure in which members of these two dominant phyla are present at the whole range of temperatures in the mat, but they are active at a pàrticular range of temperatures, in the cooler parts of the mat for Cyanobacteria, and in the hotter ones for Chloroflexi.
 
 Next, we can perform a similar analysis focusing in the functions instead of the taxa. The question here could be: which functions are active and which ones are more active at different temperatures?
+For this, we need a table of the abundance of functions in each sample. As we can find different copies of the same gene in the datasets (corresponding to the same gene in different species or to paralogs within the same species), we need to add the abundances of all genes with the same function, thus obtaining a single value of abundance for each. SqueezeMeta has already done this for yo, creating the file 11.\<project\>.kegg.rawcounts:
+
+![](https://github.com/jtamames/SqueezeM/blob/images/keggprofile.png)
+
+There you have
