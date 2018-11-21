@@ -67,4 +67,4 @@ At 66ºC, the differences between the metagenome and the metatranscriptome are m
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/66RNA.png)
 
-We can see a pili asssembly protein (related to adhesion and mat formation, maybe?), some fatty acid enzimes involved in membrane generation, some transporters, and especially, a big representation of transcprition and protein synthesis. There is no evident metabolic pattern as in the case of 44ºC, therefore a most detailed study would be needed.
+We can see a pili asssembly protein (related to adhesion and mat formation, maybe?), some fatty acid enzimes involved in membrane generation, some transporters, and especially, a big representation of transcprition and protein synthesis genes. There is no evident metabolic pattern as in the case of 44ºC, therefore a most detailed study would be needed.
