@@ -38,3 +38,7 @@ We can inspect the differences in phylogenetic composition between the different
 From that file, we can easily extract a phylogenetic profile for each sample. We choose the phylum level for making the analysis. The resulting table is like this:
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/phyloprofile2.png)
+
+Notice that we are introducing raw counts for the analysis, since STAMP will normalize the data accordingly. 
+
+![](https://github.com/jtamames/SqueezeM/blob/images/phylohisto.png)
