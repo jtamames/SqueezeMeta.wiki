@@ -23,6 +23,12 @@ Then we run SqueezeMeta in merged mode:
 
 Notice that I set the minimum contig length to 200 to get as much contigs as possible (this is especially important when working with metatranscriptomes). I also skipped the pfam annotations and the binning steps, since it is not the subject of this tutorial.
 
-Let's start checking the mapping percentage:
+Let's start checking the mapping percentage, that is, how many reads we could map back to the contigs. This will give us an idea of the goodness of our assembly, or better, how well our assembly represents the diversity found in the individual samples. We can find this information in the results' file 09.<project>.mappingstat: 
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/mapping.png)
+
+We see that we have rather good mapping percentages, all datasets above 85%. These are good news. The lowest percentages are achieved for the 66DNA sample, which was the one having less sequences of all the DNA samples, so it is likely that the assembly was less complete for it.
+
+We can inspect the differences in phylogenetic composition between the different datasets using the results in the file 10.<project>.mcount. This file counts how many reads and bases were assigned to each taxa in each sample, and it looks like this:
+
+![](https://github.com/jtamames/SqueezeM/blob/images/mcount.png)
