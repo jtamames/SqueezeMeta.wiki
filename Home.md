@@ -62,6 +62,8 @@ There you have the raw counts of all functions in all samples, allowing you to c
 
 Not surprisingly, these are cyanobacterial genes. Remember that Cyanobacteria were the most active phylum at this temperature. As you can see, the functions are focused in generating energy througth photosynthesis (this sample was taken during the daytime, therefore photosynthesis is rampant) and protein synthesis (some ribosomal proteins)
 
-At 66ºC
+At 66ºC, the differences between the metagenome and the metatranscriptome are more difficult to interpret. The table below shows the most overexpressed genes at that temperature:
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/66RNA.png)
+
+We can see a pili asssembly protein (related to adhesion and mat formation, maybe?), some fatty acid enzimes involved in membrane generation, some transporters, and especially, a big representation of transcprition and protein synthesis. There is no evident metabolic pattern as in the case of 44ºC, therefore a most detailed study would be needed.
