@@ -56,4 +56,6 @@ For this, we need a table of the abundance of functions in each sample. As we ca
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/keggprofile.png)
 
-There you have
+There you have the raw counts of all functions in all samples, allowing you to compare between datasets. You can input that table directly on STAMP. The differences between temperatures that you see may correspond to the differences between the composition of the microbiomes at each temperatures. It is more interesting to look at the differences between DNA and RNA at the same temperatures. This will inform about the processes that are significantly more active than expected according to their abundance.
+
+![](https://github.com/jtamames/SqueezeM/blob/images/expressed48.png)
