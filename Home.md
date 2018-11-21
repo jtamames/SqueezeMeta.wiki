@@ -31,7 +31,7 @@ We see that we have rather good mapping percentages, all datasets above 85%. The
 
 In this tutorial, we will use the wonderful STAMP software for the statistical analysis and comparison between samples. You can find it in http://kiwi.cs.dal.ca/Software/STAMP
 
-We can inspect the differences in phylogenetic composition between the different datasets using the results in the file 10.\<project\>.mcount. This file counts how many reads and bases were assigned to each taxa in each sample, and it looks like this:
+We can inspect the differences in phylogenetic composition between the different datasets using the results in the file 10.\<project\>.mcount. This file counts how many reads and bases were assigned to each taxa in each sample, and it looks like this (only part of the file is shown):
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/mcount5.png)
 
@@ -56,13 +56,13 @@ For this, we need a table of the abundance of functions in each sample. As we ca
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/keggprofile.png)
 
-There you have the raw counts of all functions in all samples, allowing you to compare between datasets. You can input that table directly on STAMP. The differences between temperatures that you see may correspond to the differences between the composition of the microbiomes at each temperatures. It is more interesting to look at the differences between DNA and RNA at the same temperatures. This will inform about the processes that are significantly more active than expected according to their abundance.The functions that are significantly overexpressed at 48 ºC are shown below:
+There you have the raw counts of all functions in all samples, allowing you to compare between datasets. You can input that table directly on STAMP. The differences between temperatures that you see may correspond to the differences between the composition of the microbiomes at each temperatures. It is more interesting to look at the differences between DNA and RNA at the same temperatures. This will inform about the processes that are significantly more active than expected according to their abundance.The functions that are significantly overexpressed at 48 ºC are shown below (only part of the file is shown):
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/expressed48.png)
 
 Not surprisingly, these are cyanobacterial genes. Remember that Cyanobacteria were the most active phylum at this temperature. As you can see, the functions are focused in generating energy througth photosynthesis (this sample was taken during the daytime, therefore photosynthesis is rampant) and protein synthesis (some ribosomal proteins)
 
-At 66ºC, the differences between the metagenome and the metatranscriptome are more difficult to interpret. The table below shows the most overexpressed genes at that temperature:
+At 66ºC, the differences between the metagenome and the metatranscriptome are more difficult to interpret. The table below shows the most overexpressed genes at that temperature (only part of the file is shown):
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/66RNA.png)
 
