@@ -28,7 +28,7 @@ Let's start checking the mapping percentage, that is, how many reads we could ma
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/mapping.png)
 
-We see that we have rather good mapping percentages, all datasets above 85%. These are good news. The lowest percentages are achieved for the 66DNA sample, which was the one having less sequences of all the DNA samples, so it is likely that the assembly was less complete for it.
+We see that we have rather good mapping percentages, all datasets above 85%. These are good news. The lowest percentages are achieved for the 66DNA sample, which was the one having less sequences in all the DNA samples, so it is likely that the assembly was less complete for it.
 
 In this tutorial, we will use the wonderful STAMP software for the statistical analysis and comparison between samples. You can find it in http://kiwi.cs.dal.ca/Software/STAMP
 
