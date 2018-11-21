@@ -60,4 +60,8 @@ There you have the raw counts of all functions in all samples, allowing you to c
 
 ![](https://github.com/jtamames/SqueezeM/blob/images/expressed48.png)
 
-Not surprisingly, these are cyanobacterial genes. Remember that Cyanobacteria were the most active phylum at this temperature. As you can see, the fuctions are focused in generating energy througth photosynthesis (this sample was taken during the daytime, therefor photosynthesis is rampant) and protein synthesis (some ribosomal proteins)
+Not surprisingly, these are cyanobacterial genes. Remember that Cyanobacteria were the most active phylum at this temperature. As you can see, the functions are focused in generating energy througth photosynthesis (this sample was taken during the daytime, therefore photosynthesis is rampant) and protein synthesis (some ribosomal proteins)
+
+At 66ºC
+
+![](https://github.com/jtamames/SqueezeM/blob/images/66RNA.png)
