@@ -1,0 +1,5 @@
+## Combining metagenomes and metatranscriptomes with SqueezeMeta
+
+This tutorial is aimed to give you some hints on the best way to analyze your combination of metagenomes and metatranscriptomes. We will illustrate the example with a set of three metagenomes and three metatranscriptomes taken from thermal microbial mats. Each sample was taken at a different temperature (44, 55 and 66ºC), and we have paired samples, that is, each metagenome has its corresponding metatranscriptome. Everything was sequenced with Illumina HiSeq, paired-end for the metagenomes, and single-read for the metatranscriptomes.
+
+Our goal is to correlate the values of gene abundance (from the metagenome) and gene expression (from the metatranscriptome), so that we could infer the difference between the genes that are present and the genes that are active.
