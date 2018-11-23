@@ -9,7 +9,11 @@ But, to which rank is this value calculated? That is, which ranks are being comp
 
 An additional consideration: A inconsistent comparison at a given rank it will be also inconsistent at lower ranks. Suppose we have two genes assigned to phyla Proteobacteria and Firmicutes, respectively. They do not have annotations for the genus rank. Suppose also that the consensus of the contig is genus Escherichia (a Proteobacteria). Are these two going to be inconsistent at genus rank, even if they have no annotations for that rank? Yes, because they are inconsistent at a higher rank.
 
-Let us examine one example of the Hadza analysis to understand better the meaning of the disparity index.One of the highest disparity values is for contig k119_409504. It is very easy to inspect the annotations for the genes in the contig. These can be found in the file 06.\<project\>.contiglog. We can just grep this file: `grep k119_409504 06.\<project\>.contiglog`. The result is:
+Let us examine one example of the Hadza analysis to understand better the meaning of the disparity index. One of the highest disparity values is for contig k119_409504, assigned to genus Acidiphilium:
+
+![](https://github.com/jtamames/SqueezeMeta/blob/images/onecontig.png)
+
+It is very easy to inspect the annotations for the genes in the contig. These can be found in the file 06.\<project\>.contiglog. We can just grep this file: `grep k119_409504 06.\<project\>.contiglog`. The result is:
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/contig.png)
 
