@@ -33,3 +33,10 @@ and gene 2, whose closest match is with an unidentified Firmicutes bacteria, jus
 
 What is the most likely situation here? The species in the Hadza metagenome is a Acidiphilium bacteria that happens to have just one relative from Acidiphilium genus in the current databases. Genes that are present in the Hadza Acidiphilium but not in the reference Acidiphilium in the database cannot be identified as belonging to that genus, because they do not have matches with it. Therefore, they are assigned to the closest remaining taxa: that of Firmicutes. This is most likely not a case of contig chimerism, but of incorrect assignment because database uncompleteness.
 
+We have good news and bad news. Good news, SqueezeMeta was able to annotate correctly the contig even in the presence of these unconsistences. Working with all annotations for the contig, consensus annotation is capable of correcting these errors. We could even re-annotate the genes considering the annotation of the full contig.
+
+The bad news, the annotation of individual genes was still wrong for these two. Couldn't SqueezeMeta be able to add some filters for preventing these instances? Indeed, it does. We set identity filters for preventing annotation to ranks for which the identity level is not conclussive. We get these values from a great paper from Luo et al, Nucleic Acids Res. 2014 Apr; 42(8): e73. They compared the identity values between pairs of proteins, and came out with a distribution of identity values at different ranks. Take a look:
+
+![](https://github.com/jtamames/SqueezeMeta/blob/images/luo.png)
+
+The lower plot shows these distributions. You can see, for instance, that if your protein has a hit with another at 50% identity, they are likely not to come from the same genus. We implemented these ranks in our annotations. The values we are using are 85, 60, 55, 50, 46, 42 and 40 % identity for species, genus, family, order, class, phylum and kingdom ranks, respectively
