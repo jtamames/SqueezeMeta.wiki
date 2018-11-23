@@ -17,3 +17,16 @@ It is very easy to inspect the annotations for the genes in the contig. These ca
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/contig.png)
 
+The high disparity results from the inclusion of three genes assigned to another phylum (Firmicutes) in the predominantly Proteobacterial contig. Let us get the aminoacid sequence of these ORFs from the 03.\<project\>.faa file, and let's run it a NCBI's blastp to graphically show the results.
+
+Most ORFs match a single species of Acidiphilium, for instance, gene 3 (81% identity):
+
+![](https://github.com/jtamames/SqueezeMeta/blob/images/gene3.png)
+
+The same is true for most of the genes in the contig. But take a look at gene 1:
+
+![](https://github.com/jtamames/SqueezeMeta/blob/images/gene1.png)
+
+and gene 2:
+
+![](https://github.com/jtamames/SqueezeMeta/blob/images/gene2.png)
