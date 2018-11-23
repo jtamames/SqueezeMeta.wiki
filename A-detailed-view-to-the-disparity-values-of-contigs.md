@@ -23,10 +23,13 @@ Most ORFs match a single species of Acidiphilium, for instance, gene 3 (81% iden
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/gene3.png)
 
-The same is true for most of the genes in the contig. But take a look at gene 1:
+The same is true for most of the genes in the contig. But take a look at gene 1. Its closest match is with a Ruminococcaceae bacteria (Firmicutes), with 68% identity
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/gene1.png)
 
-and gene 2:
+and gene 2, whose closest match is with an unidentified Firmicutes bacteria, just 36% identity (but having other matches with as much as 45% identity, also with Firmicutes bacteria):
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/gene2.png)
+
+What is the most likely situation here? The species in the Hadza metagenome is a Acidiphilium bacteria that happens to have just one relative from Acidiphilium genus in the current databases. Genes that are present in the Hadza Acidiphilium but not in the reference Acidiphilium in the database cannot be identified as belonging to that genus, because they do not have matches with it. Therefore, they are assigned to the closest remaining taxa: that of Firmicutes. This is most likely not a case of contig chimerism, but of incorrect assignment because database uncompleteness.
+
