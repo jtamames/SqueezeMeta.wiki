@@ -1,3 +1,7 @@
-Let's take a look at the file contiglog (08.\<project\>.contiglog) from the Hadza example we worked on the SqueezeMeta paper. Yo can see something like this:
+Let's take a look at the file contiglog (08.\<project\>.contiglog) from the Hadza example we worked on the SqueezeMeta paper. You can see something like this:
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/contigcov.png)
+
+The table shows, for each contig, the putative taxonomic assignment, the corresponding taxonomic rank, a value named "disparity index", and the number of genes in the contig. What is that "disparity index"?
+
+Disparity measures the consistency of the taxonomic annotations for the genes in the contig. Suppose you have five genes in a contig. Four of them belong to taxon A, while one is annotated to taxon B. The disparity index measures the percentage of paired comparisons between genes that belong to different taxa. That is, in our example we will do 20 paired comparisons between genes (gene 1 vs gene 2, gene 1 vs gene 3, ...), and just five will report different taxa. Disparity index is then 5/20 = 0.25. 
