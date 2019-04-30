@@ -8,4 +8,4 @@ First, the sqm_reads.pl uses the same SqueezeMeta machinery that annotates conti
 
 Then you can use our second tool: sqm_hmm_reads.pl. This is using the Hidden Markov Model algorithm of the Short Pair software (https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5657049/) to provide the highest sensitivity when annotating short reads. These guys did an excellent work adapting the HMM search for working with short reads. The drawback is that HMM profile search is way slower. Consequently, it is not practical to do it for all functions. You must provide the script with the pfam ids of the functions you want to look for.
 
-Combining the three tools (standard SqueezeMeta, sqm_reads and sqm_hmm_reads), you will have the most complete information regarding the presence or not of your target functions in your dataset. From there, interpretation is all yurs.
+Combining the three tools (standard SqueezeMeta, sqm_reads and sqm_hmm_reads), you will have the most complete information regarding the presence or not of your target functions in your dataset. From there, interpretation is all yours.
