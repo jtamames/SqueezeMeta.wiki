@@ -39,6 +39,8 @@ In this example, we have selected those contigs that contain genes annotated wit
 
     ~/SqueezeMeta/utils/anvi-filter-sqm.py -c CONTIGS.db -p PROFILE.db -t Hadza_anvio_contig_taxonomy.txt -o antibiotic -q '(FUNH CONTAINS antibiotic)'
 
+Even it is possible to inspect each contig to see its genes and run a BLAST with their sequences.  
+
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/antibiotic_view.png)  
 
 If you wish it, you can export the figure into svg format to modify it later.  
