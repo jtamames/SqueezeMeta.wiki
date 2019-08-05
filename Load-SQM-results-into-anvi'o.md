@@ -1,6 +1,6 @@
 You have run SqueezeMeta and now you want to explore easily your data. In this tutorial we explain the integration with the anvi'o analysis pipeline.  
 
-![] (https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/SQManvio_schema.png)
+![](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/SQManvio_schema.png)
 
 *Schema to understand the integration of SQM in anvi'o. By Puente-Sánchez, F.*  
 
@@ -39,11 +39,11 @@ In this example, we have selected those contigs that contain genes annotated wit
 
     ~/SqueezeMeta/utils/anvi-filter-sqm.py -c CONTIGS.db -p PROFILE.db -t Hadza_anvio_contig_taxonomy.txt -o antibiotic -q '(FUNH CONTAINS antibiotic)'
 
-![] (https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/antibiotic_view.png)  
+![](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/antibiotic_view.png)  
 
 If you wish it, you can export the figure into svg format to modify it later.  
 
-![] (https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/antibiotic.png)  
+![](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/antibiotic.png)  
 
 ***
 # 5: Other examples
@@ -53,18 +53,18 @@ In this case, we are interested in visualizing those genes related with 'aromati
 
     ~/SqueezeMeta/utils/anvi-filter-sqm.py -c CONTIGS.db -p PROFILE.db -t Hadza_anvio_contig_taxonomy.txt -q FUNH CONTAINS 'aromatic' -o aromatic
 
-![] (https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/aromatic_view.png)
+![](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/aromatic_view.png)
   
 If we use the interactive interface and we search for some functions such as 'salicylate hydroxylase', we can see that it is only in contigs which are present in Hadza microbiomes.  
 
-![] (https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/aromatic_highlight_salicylateHydroxylase.png)
+![](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/aromatic_highlight_salicylateHydroxylase.png)
 
 ## Making more complex queries:  
 It is possible to make more complex queries with the *anvi-filter-sqm.py* script. For instance, now we select the genes related with 'aromatic' compounds in a particular taxon (*Ruminococcus*):  
   
     ~/SqueezeMeta/utils/anvi-filter-sqm.py -c CONTIGS.db -p PROFILE.db -t Hadza_anvio_contig_taxonomy.txt -q '(GENUS == Ruminococcus AND FUNH CONTAINS aromatic)' -o aromatic_Ruminococcus2
 
-![] (https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/aromatic-rumino.png)
+![](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/aromatic-rumino.png)
 
 ***
 # 6: Open a previous filtered results: 
