@@ -2,7 +2,7 @@ You have run SqueezeMeta and now you want to explore easily your data. In this t
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/SQManvio_schema.png)
 
-*Schema to understand the integration of SQM in anvi'o. By Puente-Sánchez, F.*  
+*Schema to understand the integration of SQM in anvi'o.*  
 
 Anvi'o is an analysis and visualization platform for ‘omics data (http://merenlab.org/software/anvio/). Citation: Eren, A. M., Esen, Ö. C., Quince, C., Vineis, J. H., Morrison, H. G., Sogin, M. L., & Delmont, T. O. **(2015)**. Anvi'o: an advanced analysis and visualization platform for 'omics data. *PeerJ, 3*, e1319. doi:10.7717/peerj.1319
 
