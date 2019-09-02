@@ -31,7 +31,7 @@ and gene 2, whose closest match is with an unidentified Firmicutes bacteria, jus
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/gene2.png)
 
-What is the most likely situation here? The species in the Hadza metagenome is a Acidiphilium bacteria that happens to have just one relative from Acidiphilium genus in the current databases. Genes that are present in the Hadza Acidiphilium but not in the reference Acidiphilium in the database cannot be identified as belonging to that genus, because they do not have matches with it. Therefore, they are assigned to the closest remaining taxa: that of Firmicutes. This is most likely not a case of contig chimerism, but of incorrect assignment because database uncompleteness.
+What is the most likely situation here? The species in the Hadza metagenome is a Acidiphilium bacteria that happens to have just one relative from Acidiphilium genus in the current databases. Genes that are present in the Hadza Acidiphilium but not in the reference Acidiphilium in the database cannot be identified as belonging to that genus, because they do not have matches with it. Therefore, they are assigned to the closest remaining taxa: that of Firmicutes. This is most likely not a case of contig chimerism, but of incorrect assignment because of database uncompleteness.
 
 We have good news and bad news. Good news, SqueezeMeta was able to annotate correctly the contig even in the presence of these unconsistences. Working with all annotations for the contig, consensus annotation is capable of correcting these errors. We could even re-annotate the genes considering the annotation of the full contig.
 
@@ -39,8 +39,8 @@ The bad news, the annotation of individual genes was still wrong for these two. 
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/luo.png)
 
-The lower plot shows these distributions. You can see, for instance, that if your protein has a hit with another at 50% identity, they are likely not to come from the same genus, because proteins from the same genus are expected to have more than 50% identity. We implemented these ranks in our annotations. The values we are using are 85, 60, 55, 50, 46, 42 and 40 % identity for species, genus, family, order, class, phylum and kingdom ranks, respectively. 
-Now,take a look again to the identity values for the closest hits for these two conflicting genes: With 68% and 45%, they passed the threshold value to be assigned to the phylum rank. Therefore, they were.
+The lower plot shows these distributions. You can see, for instance, that if your protein has a hit with another at 50% identity, they are likely not to come from the same genus, because proteins from the same genus are expected to have more than 50% identity. We implemented these ranks in our annotations, so that if the identity is below the minimum level for a particular rank, the protein will not be assigned to that rank. The values we are using are 85, 60, 55, 50, 46, 42 and 40 % identity for species, genus, family, order, class, phylum and kingdom ranks, respectively. 
+Now, take a look again to the identity values for the closest hits for these two conflicting genes: With 68% and 45%, they passed the threshold value to be assigned to the phylum rank. Therefore, they were.
 
 Couldn't we be more strict in these cutoff values? Yes, of course we could. But that will mean to lose a large share of annotations, most of them correct, that are just close to the current threshold values.It is probably not worth it. Fortunately, the number of cases like the one above is very low, as you can see in the disparity values for the contigs. In the Hadza dataset, just 3722 of the original 983353 contigs had disparity greater than zero. That is, less than 0.4%. Take the disparity values as a warning flag indicating that something can be not entirely correct. Nevertheless, if you feel more strict than us, you can set your own values for the filter in the script 06.lca.pl.
 
