@@ -9,13 +9,11 @@ We aren't really that good at making wikis (yet). This said, we have compiled a 
 
 ### Use cases
 - [When to use each of the SqueezeMeta modes](https://github.com/jtamames/SqueezeMeta/wiki/When-to-use-each-of-the-SqueezeMeta-modes)
-
 - [Combining metagenomes and metatranscriptomes with SqueezeMeta](https://github.com/jtamames/SqueezeMeta/wiki/Combining-metagenomes-and-metatranscriptomes-with-SqueezeMeta)
-
 - [Looking (exhaustively) for a particular function](https://github.com/jtamames/SqueezeMeta/wiki/Looking-(exhaustively)--for-a-particular-function)
 
 
 ### Downstream analysis of SqueezeMeta results
 - [Loading SqueezeMeta results into Anvi'o](https://github.com/jtamames/SqueezeMeta/wiki/Load-SQM-results-into-anvi'o)
-
+- [Using R to analize your SqueezeMeta results](https://github.com/jtamames/SqueezeMeta/wiki/Using-R-to-analyze-your-SQM-results)
 
