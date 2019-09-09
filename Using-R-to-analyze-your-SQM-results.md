@@ -220,7 +220,7 @@ What functions are more abundant in Hadza? We use DESeq2 package to analyse whic
     ## K00005  888.70193      0.7677171 0.3270560  2.347357 1.890714e-02
 ```
 
-Is there a differential abundance in KEGG: K02027, K10118, K10119 that are related to the use of raffinose/melibiose/stachyose and other sugars?
+Is there a differential abundance in KEGG: K02027, K10118, K10119 that are related to the use of raffinose/melibiose/stachyose and other sugars? (padj < 0.01)
 ```R
     results['K02027',] # No
 ```
