@@ -9,6 +9,13 @@ All the functions and options are fully explained in the manual of this package,
 
 We have used 16 samples from Hadza hunter-gatherer (8) and italians (8) gut microbiomes (Schnorr, S. L., Candela, M., Rampelli, S., Centanni, M., Consolandi, C., Basaglia, G., ... & Fiori, J. (**2014**). Gut microbiome of the Hadza hunter-gatherers. *Nature communications, 5*, 3654).
 
+**NOTE:** 
+**Make sure you have run the script sqm2tables.py to generate the necessary tables in your project directory:**  
+For more information, please see the SqueezeMeta manual.  
+(In this case, the project directory is *~/SqueezeMeta/test/Hadza_16* ; and the output directory is *~/SqueezeMeta/test/Hadza_16/results/tables*) 
+```
+sqm2tables.py  ~/SqueezeMeta/test/Hadza_16 ~/SqueezeMeta/test/Hadza_16/results/tables
+```
 ***
 # First step: load your data 
 Load the library
