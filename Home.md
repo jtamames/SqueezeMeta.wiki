@@ -4,7 +4,7 @@ We aren't really that good at making wikis (yet). This said, we have compiled a 
 
 ### SqueezeMeta internals
 
-- [A detailed discussion on the meaning of disparity values of contigs](https://github.com/jtamames/SqueezeMeta/wiki/A-detailed-discussion-on-the-meaning-of-disparity-values-of-contigs)
+- [A detailed discussion on the meaning of disparity values of contigs](https://github.com/jtamames/SqueezeMeta/wiki/A-discussion-on-taxonomic-annotation-and-the-meaning-of-disparity-values-of-contigs)
 
 
 ### Use cases
