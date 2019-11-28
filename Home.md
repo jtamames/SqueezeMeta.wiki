@@ -14,6 +14,6 @@ We aren't really that good at making wikis (yet). This said, we have compiled a 
 
 
 ### Downstream analysis of SqueezeMeta results
-- [Loading SqueezeMeta results into Anvi'o](https://github.com/jtamames/SqueezeMeta/wiki/Load-SQM-results-into-anvi'o)
+- [Loading SqueezeMeta results into Anvi'o](https://github.com/jtamames/SqueezeMeta/wiki/Loading-SQM-results-into-anvi'o)
 - [Using R to analize your SqueezeMeta results](https://github.com/jtamames/SqueezeMeta/wiki/Using-R-to-analyze-your-SQM-results)
 
