@@ -169,7 +169,7 @@ Maybe after visualizing this plot you realize that it's something useful that yo
 We observed that KEGG 'K07133', which is an 'Uncharacterised protein', has a higher abundance in Hadza samples. Which is the protein sequence annotated with this KEGG?  
 ```R
     # Extract the orf annotated with that KEGG
-    orf=Hadza$orfs$table[Hadza$orfs$table$`KEGG ID` == 'K07133',1:15] # see COGs, PFAM...
+    orf=Hadza$orfs$table[grepl('K07133', Hadza$orfs$table$`KEGG ID`) ,1:15] # see COGs, PFAM...
     # Extract the sequence
     sequence=Hadza$orfs$seqs[rownames(orf)]
     sequence
