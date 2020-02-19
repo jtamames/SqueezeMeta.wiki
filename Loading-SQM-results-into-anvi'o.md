@@ -6,7 +6,7 @@ You have run SqueezeMeta and now you want to explore easily your data. In this t
 
 Anvi'o is an analysis and visualization platform for ‘omics data (http://merenlab.org/software/anvio/). Citation: Eren, A. M., Esen, Ö. C., Quince, C., Vineis, J. H., Morrison, H. G., Sogin, M. L., & Delmont, T. O. **(2015)**. Anvi'o: an advanced analysis and visualization platform for 'omics data. *PeerJ, 3*, e1319. doi:10.7717/peerj.1319
 
-We offer a set of instructions to visualize your results with anvi'o. However, we encourage you to check their webpage to learn more about its utilities.
+We offer a set of instructions to visualize your results with anvi'o. However, we encourage you to check their webpage to learn more about its utilities as well as cite anvi'o properly.
 
 We have used 16 samples from Hadza hunter-gatherer and italians gut microbiomes (Schnorr, S. L., Candela, M., Rampelli, S., Centanni, M., Consolandi, C., Basaglia, G., ... & Fiori, J. (**2014**). Gut microbiome of the Hadza hunter-gatherers. *Nature communications, 5*, 3654). 
 
@@ -40,14 +40,14 @@ where:
 
 ***  
 # 3: Filter SQM results to visualize them:
-If your metagenome is huge and you have lots of contigs, it would not be very useful to visualize all the data at the same time. For this reason, we provide a script to filter your contigs depending on the taxonomy, the functions or the coverage. The rules to write these queries are explained at the end of this tutorial as well as within the script.  
+If your metagenome is huge and it has lots of contigs, it would not be very useful to visualize all at the same time. For this reason, we provide a script to filter your contigs depending on the taxonomy, the functions or the coverage. The rules to write these queries are explained at the end of this tutorial as well as within the script.  
 
 ## Example 1:  
 In this example, we have selected those contigs that contain genes annotated with the word 'antibiotic'. 
 
     ~/SqueezeMeta/utils/anvio_utils/anvi-filter-sqm.py -c Hadza16/results/anvio/CONTIGS.db -p Hadza16/results/anvio/PROFILE.db -t Hadza16/results/anvio/Hadza16_anvio_contig_taxonomy.txt -o Hadza16/results/anvio/antibiotic -q '(FUN CONTAINS antibiotic)'
 
-Now explore the anvio interactive interface.  
+Now explore the anvi'o interactive interface.  
 ![Figure1_antibioticView.png](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/Figure1_antibioticView.png)
 
 *Fig. 1: View of anvi-interactive mode. The right panel allows the user control some features of the view such as splits' order, colors and sizes. The left panel indicates the values of abundances and taxonomy for the chosen contig. The graph contains items with information of items (eg. splits) and layers (eg. samples). Throughout this tutorial, we show the relative abundance of each split. Look http://merenlab.org/2016/02/27/the-anvio-interactive-interface/ for more information.*  
@@ -132,7 +132,7 @@ Using this view, you can observe the number of bins, their completitude and redu
 
 *Fig. 9: View of all the bins of the project.*  
 
-If you want to focusing on an specific bin. Eg: 'maxbin_005_fasta_contigs. We can use the anvi'o command:  
+If you want to focusing on an specific bin. Eg: 'maxbin_005_fasta_contigs. You can use the anvi'o command:  
 
     anvi-refine -c Hadza16/results/anvio/CONTIGS.db -p Hadza16/results/anvio/PROFILE.db -C DAS -b maxbin_005_fasta_contigs
 
@@ -140,7 +140,7 @@ If you want to focusing on an specific bin. Eg: 'maxbin_005_fasta_contigs. We ca
 
 *Fig. 10: Refine a specific bin.*  
 
-Interactive views of anvio are really powerful and you can customize your plots with the most relevant info. So the best thing you can do is trying it!  
+Interactive views of anvi'o are really powerful and you can customize your plots with the most relevant info. So the best thing you can do is trying it!  
 
 ***
 # Bonus for anvi-filter.py: Rules queries:  
