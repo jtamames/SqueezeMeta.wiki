@@ -128,6 +128,22 @@ plotTaxonomy(Hadza, rank='family', count='percent')
 
 ![Fig2_Hadza16_family.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig2_Hadza16_family.svg)
 
+**Note: you can save the plot using R functions. Check their documentation for more options!**
+```R
+# Option A
+#Save a svg/png file
+svg('Fig1.svg') # To save a png, it would be png('Fig1.png')
+plotTaxonomy(Hadza, rank='family', count='percent') #Plot
+dev.off()
+
+# Option B
+#Use ggplot2
+library(ggplot2)
+image = plotTaxonomy(Hadza, rank='family', count='percent')
+ggsave(file='Fig1.svg', plot = image, width=10, height=8) #svg, maybe you need 'svglite' library
+ggsave(file='Fig1.png', plot = image, width=10, height=8) #png
+```
+
 *Taxonomy at family level*
 
 As it can be observed, there are some differences:  
@@ -440,3 +456,9 @@ with(metadata, legend('topright', legend = levels(condition), col = colvec, pch 
 # The end
 
 This tutorial provides you with some examples. Now you have a tool to explore the basic information contained in your results, but this is just the beginning of the analysis. The next step is to continue examining your results, good luck!!
+
+**Note: you can save your  R workspace**
+```R
+save.image('mySession.RData') #Save  R workspace
+load('mySession.RData') #Load a previous  R workspace
+```
