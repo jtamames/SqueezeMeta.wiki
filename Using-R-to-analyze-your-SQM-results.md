@@ -98,10 +98,8 @@ sum_Hadza$samples
 sum_Hadza$reads_in_orfs
 ```
 ```
-       H1      H10      H11      H12      H13      H15      H14      H16 
- 21199099 45550133 11599756  6713607 21470435 13890797 55213197 23139967 
-      IT1     IT11     IT13     IT14      IT2      IT3      IT4      IT5 
-  2633265  6128511  2838603  1923635 13131590 11294172  3461692 27749023
+      H1      H10      H11      H12      H13      H15      H14      H16      IT1     IT11     IT13     IT14      IT2      IT3      IT4      IT5 
+23847271 52692441 13718056  7833832 23807939 16412877 61547031 25641150  3191223  7090403  3415890  2472831 15259976 12563001  4362936 29855475
 ```
 **NOTE:**  
 **If you feel comfortable using R, please feel free to load the data and explore it on your way.**  
