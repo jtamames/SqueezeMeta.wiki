@@ -256,14 +256,14 @@ bact_carbo_proteo_amino = combineSQM(bacteroidetes_carbohydrates, proteobacteria
 bact_carbo_proteo_amino = combineSQM(bacteroidetes_carbohydrates, proteobacterias_aminoacids, rescale_copy_number = F)
 ```
 ```R
-plotTaxonomy(antibiotic, 'phylum','percent', N = 10, rescale = T, others = T)
+plotTaxonomy(bact_carbo_proteo_amino, 'phylum','percent', N = 10, rescale = T, others = T)
 ```
 ![Fig16_Hadza16_combine_Tax_ProteoBacteroidetes.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig16_Hadza16_combine_Tax_ProteoBacteroidetes.svg)
 
 *Taxonomy at phylum level from Carbohydrates metabolism of Bacteroidetes and Amino acid metabolism of Proteobacteria subset*  
 
 ```R
-plotFunctions(proteo, fun_level = 'KEGG', count = 'tpm')
+plotFunctions(bact_carbo_proteo_amino, fun_level = 'KEGG', count = 'tpm')
 ```
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig17_Hadza16_combine_Fun_CarboAmino.svg) 
 
