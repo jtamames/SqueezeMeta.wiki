@@ -325,7 +325,7 @@ exportPathway(Hadza, "00626", output_suffix = "IT5.naphtalene.degradation", samp
 
 Are you wondering how to use SQM Object with other packages? Keep on reading!
 
-## 5.1: Running frequent statistical tests. Eg: St-test  
+## 5.1: Running frequent statistical tests. Eg: Welch's t-test  
 
 ```R
 H_UnclassifiedBacteria = Hadza$taxa$phylum$percent['Unclassified Bacteria',grep('H',colnames(Hadza$taxa$phylum$percent))]
