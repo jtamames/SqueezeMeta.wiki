@@ -323,31 +323,7 @@ exportPathway(Hadza, "00626", output_suffix = "IT5.naphtalene.degradation", samp
 
 Are you wondering how to use SQM Object with other packages? Keep on reading!
 
-## 5.1: Running frequent statistical tests. Eg: Welch's t-test  
-
-```R
-H_UnclassifiedBacteria = Hadza$taxa$phylum$percent['Unclassified Bacteria',grep('H',colnames(Hadza$taxa$phylum$percent))]
-I_UnclassifiedBacteria = Hadza$taxa$phylum$percent['Unclassified Bacteria',grep('I',colnames(Hadza$taxa$phylum$percent))]
-boxplot(H_UnclassifiedBacteria, I_UnclassifiedBacteria, names = c('Hadza','Italy'), col = 'cornflowerblue')
-t.test(H_UnclassifiedBacteria, I_UnclassifiedBacteria)
-```
-```
-	Welch Two Sample t-test
-
-data:  H_UnclassifiedBacteria and I_UnclassifiedBacteria
-t = 12.587, df = 8.7739, p-value = 6.486e-07
-alternative hypothesis: true difference in means is not equal to 0
-95 percent confidence interval:
- 4.847650 6.982123
-sample estimates:
-mean of x mean of y 
- 7.477973  1.563086 
-```
-
-![Fig3_ttest.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig3_ttest.svg)
-*Welch Two Sample t-test*  
-
-## 5.2: Diferencial abundances with DESeq2  
+## 5.1: Diferencial abundances with DESeq2  
 
 What functions are more abundant in Hadza? We use DESeq2 package to analyse which functions are significantly more abundant in Hadza or Italians samples. All you have to do is select the matrix with your data from the SQM object and make a metadata table:
 
@@ -432,7 +408,7 @@ plotMA(results, ylim=c(-2,2))
 *DESeq2, plotMA: shows the log2 fold changes of KEGGs over the mean of normalized counts for all the samples in the data. Points will be colored red if the adjusted p value is less than 0.1. Points which fall out of the window are plotted as open triangles pointing either up or down.*  
 
   
-## 5.3: Comparing samples using ordination methods with vegan R package  
+## 5.2: Comparing samples using ordination methods with vegan R package  
 
 Sometimes, it is useful to make an ordination plot or a cluster of your samples according to their similarity. If you use 'vegan' package, you only have to take into account that you need to transpose the data.  
 
