@@ -9,7 +9,7 @@ All the functions and options are fully explained in the manual of this package,
 
 All the functions and options are fully explained in the manual of this package, but for simplicity we provide some examples here.  
 
-We have used 16 samples from Hadza hunter-gatherer (8) and italians (8) gut microbiomes (Schnorr, S. L., Candela, M., Rampelli, S., Centanni, M., Consolandi, C., Basaglia, G., ... & Fiori, J. (**2014**). Gut microbiome of the Hadza hunter-gatherers. *Nature communications, 5*, 3654).
+We have used 16 samples from Hadza hunter-gatherer (8) and italians (8) gut microbiomes (Rampelli, S., Schnorr, S. L., Consolandi, C., Turroni, S., Severgnini, M., Peano, C., ... & Candela, M. (2015). Metagenome sequencing of the Hadza hunter-gatherer gut microbiota. Current Biology, 25(13), 1682-1693.)
 
 **NOTE:**   
 **You should change paths, depending on your own directory structure**    
