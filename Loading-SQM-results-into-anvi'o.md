@@ -36,7 +36,7 @@ where:
 --min-contig-length: Minimun length of the contigs that will be profiled by anvi'o.  
 --num-threads: number of threads.  
 
-When it finishes, you'll see, in your output directory, two databases: CONTIGS.db and PROFILE.db (see anvi'o article to understand their structure).
+When it finishes, you'll see, in your output directory, the CONTIGS.db and the PROFILE.db databases (see anvi'o article to understand their structure).
 
 ***  
 # 3: Filter SQM results to visualize them: the *anvi-filter-sqm.py* script
