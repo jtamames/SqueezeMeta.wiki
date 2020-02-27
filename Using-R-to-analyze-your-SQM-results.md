@@ -1,21 +1,19 @@
 You have just run SqueezeMeta and now you are ready to analyze the results.
-But... there are too many useful tables!
-How can you face them? Try SQMtools package to explore easily your results with R!  
+But... there are too many worthy tables!
+How can you face them? Try the R SQMtools package to  explore with ease your results with R!  
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/workflow_SQMtools.png)
 *Basic workflow of SQMtools package.*  
 
 All the functions and options are fully explained in the manual of this package, but for simplicity we provide some examples here.  
 
-All the functions and options are fully explained in the manual of this package, but for simplicity we provide some examples here.  
-
-We have used 16 samples from Hadza hunter-gatherer (8) and italians (8) gut microbiomes (Rampelli, S., Schnorr, S. L., Consolandi, C., Turroni, S., Severgnini, M., Peano, C., ... & Candela, M. (2015). Metagenome sequencing of the Hadza hunter-gatherer gut microbiota. Current Biology, 25(13), 1682-1693.)
+We have used 16 samples from Hadza hunter-gatherer (8) and italians (8) gut microbiomes (Rampelli, S., Schnorr, S. L., Consolandi, C., Turroni, S., Severgnini, M., Peano, C., ... & Candela, M. **(2015)**. Metagenome sequencing of the Hadza hunter-gatherer gut microbiota. *Current Biology, 25(13), 1682-1693*).
 
 **NOTE:**   
-**You should change paths, depending on your own directory structure**    
+**Don't forget to change the paths depending on your own directory structure!**    
 
 ***
-# 1: Load your data 
+# 1: Loading your data 
 First of all, load the SQMtools R package and your data:
 
 ```R 
@@ -23,22 +21,21 @@ library('SQMtools')
 Hadza = loadSQM('/media/disk6/natalia/Hadza16')
 ```
 
-This function creates an object with all the information gathered, without opening and reading at least three different tables! The structure of the object is shown down below. 
+This function creates a SQM object that gathers all the most valuable information of the SQM project. The structure of this object is shown down below. To access to all this data you would have need to open and parse at least three different tables! 
 
 ![SQM_object.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/SQM_object.png)
  
 *SQM Object structure*  
 
-In order to access any data, use the next syntax:  
-data_analysed = [object]\$lvl1 \$lvl2\$lvl3  
-where lvl1, lvl2 and lvl3 must be replaced by the chosen options (look the previous figure).
+Given that this object is a list, use the next syntax to access to any vector, dataframe or matrix:  
+data_analyzed = <SQMobject>\$lvl1\$lvl2\$lvl3
 
 Some examples to help you:  
 Eg:  
 ```R
-# Matrix with genus vs. abundances
+# Matrix genera vs. abundances
 genus_tax=Hadza$taxa$genus$abund
-genus_tax[1:5,1:5]
+genus_tax[1:5, 1:5]
 ```
 
 ```
@@ -52,7 +49,7 @@ Unclassified Candidatus Lokiarchaeota    4  30   8   5  24
 ```R
 # Matrix with COGs vs. abundances
 COG_table=Hadza$functions$COG$abund
-COG_table[1:5,1:5]
+COG_table[1:5, 1:5]
 ```
 ```
          H1   H10  H11  H12  H13
@@ -63,9 +60,9 @@ COG0004 1446  4754 1111  652 1670
 COG0005 3724 10696 2625 1592 5021
 ```
 ```R
-# Raw table from SQM: orftable
+# Raw table from SQM: 13.<SQM project name>.orftable
 orf_table=Hadza$orfs$table
-orf_table[1:5,1:5]
+orf_table[1:5, 1:5]
 ```
 ```
                   Contig ID Molecule   Method Length NT Length AA
@@ -75,8 +72,7 @@ megahit_3_2-268   megahit_3      CDS Prodigal       268        90
 megahit_4_1-261   megahit_4      CDS Prodigal       262        88
 megahit_5_3-620   megahit_5      CDS Prodigal       619       207
 ```
-
-Then, it is good to make a summary of the project to discard occasional problems. Eg:  
+Then, you can always make a summary of the project to discard occasional problems.  
 
 ```R
 sum_Hadza = summary(Hadza)
@@ -105,8 +101,7 @@ sum_Hadza$reads_in_orfs
 **If you feel comfortable using R, please feel free to load the data and explore it on your way.**  
 **If not, we provide you with some functions that could facilitate the analysis:**  
 
-Now, start exploring!  
-
+Now, we are ready to explore our SQM project!
 ***
 # 1: Who is there?
 
