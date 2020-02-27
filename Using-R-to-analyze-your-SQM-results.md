@@ -252,7 +252,7 @@ plotFunctions(bact_carbo_proteo_amino, fun_level = 'KEGG', count = 'tpm')
 
 ***
 ## 2.4. Export results  
-### 2.4.1 Export table  
+### 2.4.1. Export table  
 If you don't feel comfortable using R, you have the option to export your tables in *tsv* format, which can be opened by different software such as *Excel* or *LibreOffice Calc*:    
 
 ```R
