@@ -8,7 +8,7 @@ Anvi'o is an analysis and visualization platform for ‘omics data (http://meren
 
 We offer a set of instructions to visualize your results with anvi'o. However, we encourage you to check their webpage to learn more about its utilities as well as cite anvi'o properly.
 
-We have used 16 samples from Hadza hunter-gatherer and italians gut microbiomes (Schnorr, S. L., Candela, M., Rampelli, S., Centanni, M., Consolandi, C., Basaglia, G., ... & Fiori, J. (**2014**). Gut microbiome of the Hadza hunter-gatherers. *Nature communications, 5*, 3654). 
+We have used 16 samples from Hadza hunter-gatherer and italians gut microbiomes (Rampelli, S., Schnorr, S. L., Consolandi, C., Turroni, S., Severgnini, M., Peano, C., ... & Candela, M. (2015). Metagenome sequencing of the Hadza hunter-gatherer gut microbiota. Current Biology, 25(13), 1682-1693.)
 
 **Note: You should change the path of the scripts and folders, depending on your own directory structure**
 
