@@ -13,7 +13,7 @@ We have used 16 samples from Hadza hunter-gatherer (8) and italians (8) gut micr
 **Don't forget to change the paths depending on your own directory structure!**    
 
 ***
-# 1: Loading your data 
+# 1. Loading your data 
 First of all, load the SQMtools R package and your data:
 
 ```R 
@@ -31,7 +31,6 @@ Given that this object is a list, use the next syntax to access to any vector, d
 data_analyzed = <SQMobject>\$lvl1\$lvl2\$lvl3
 
 Some examples to help you:  
-Eg:  
 ```R
 # Matrix genera vs. abundances
 genus_tax=Hadza$taxa$genus$abund
@@ -98,13 +97,13 @@ sum_Hadza$reads_in_orfs
 23847271 52692441 13718056  7833832 23807939 16412877 61547031 25641150  3191223  7090403  3415890  2472831 15259976 12563001  4362936 29855475
 ```
 **NOTE:**  
-**If you feel comfortable using R, please feel free to load the data and explore it on your way.**  
+**If you feel comfortable using R, please feel free to load your project and explore it on your way.**  
 **If not, we provide you with some functions that could facilitate the analysis:**  
 
 Now, we are ready to explore our SQM project!
 ***
-# 1: Who is there?
-
+# 2. Exploring and visualizing your SQM project
+## 2.1: Who is there?
 Plot taxonomy at the phylum and family levels:
 
 ```R
@@ -146,7 +145,7 @@ plotTaxonomy(Hadza, rank='phylum', count='percent', tax = c('Proteobacteria','Ac
 ```
 ![Fig4_Hadza16_tax.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig4_Hadza16_tax.svg)
 
-*Taxonomy barplot of chosen taxa without rescaling percentages and without the 'Other' taxon.*
+*Taxonomy barplot of the chosen taxa without rescaling percentages and without the 'Other' taxon.*
 
 ```R
 # Choosing taxa rescaling and without 'Other'
@@ -155,21 +154,20 @@ plotTaxonomy(Hadza, rank='phylum', count='percent', tax=c('Proteobacteria','Acti
 
 ![Fig5_Hadza16_taxrescale.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig5_Hadza16_taxrescale.svg)
 
-*Taxonomy barplot of chosen taxa rescaling percentages but without the 'Other' taxon.*
+*Taxonomy barplot of the chosen taxa rescaling percentages but without the 'Other' taxon.*
 
 ***
-# 2: What are they doing?
-
-Now, we know something about the microbial diversity in the samples, but what are they doing? We need a functional view of the metagenomes (KEGG, COG and PFAM annotations), here we show you how to visualize it:  
+## 2.2. What are they doing?
+Now, we know something about the microbial diversity in the samples, but what are they doing? We should check the functional profile(KEGG, COG and PFAM annotations) of the samples:  
 
 ```R
 plotFunctions(Hadza, fun_level = 'KEGG', count = 'tpm', N = 15)
 ```
 ![Fig6_Hadza16_KEGG_TPM.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig6_Hadza16_KEGG_TPM.svg)
 
-*KEGG functional profile*
+*KEGG functional profile.*
 
-Maybe now you realize that it's something useful that you want to analyze with more detail. We observed that KEGG 'K07133', which is an 'Uncharacterised protein', has a higher abundance in Hadza samples. Which is the protein sequence annotated with this KEGG?  
+You may find something useful analyzing some KEGGs with more detail. We observe that KEGG 'K07133', which is an 'Uncharacterised protein', has a higher abundance in Hadza samples. Which is the protein sequence annotated with this KEGG?  
 
 ```R
 # Extract the orf annotated with that KEGG
@@ -181,16 +179,14 @@ sequence=Hadza$orfs$seqs[rownames(orf)]
 megahit_1163508_371-1111 
 "MVEKSNIDMLNRKIYSYLRDFFETEKKALLVSGARQVGKTFAIRKVGAECFADVVEFNFLNNPKYREAFKSPSDAKEILLRLSALAEKKLIPGTTLVFFDEVQECPEMVTAIKFLVEEGSYRYVMSGSLLGVELKDIRSVPVGYMAERDENYKVEGYEKGMQRFYAYLSLFTMSMLGLVVATNIFQMYLFWELVGVCSYLLIGFYYPKHAAVHASKKAFKKLELDPPSHLATRCAMGTSHSYRHHR*" 
 ```
-Now, you can do whatever you want with the sequence: run a BLAST, try to find out more about its domains, make a multiple alignment with other proteins ...
+So you can run a BLAST or try to find out more about its domains, make a multiple alignment with other proteins ... It's up to you!
 
 ***
-# 3: Subset data
+## 2.3. Subset data
+At this point, is important to mention that it is possible to subset all the results related to a specific taxon, function or bin. The result is again a SQM object with the same structure described previously, but only with the information related to the selected feature. The best of it: most of the SQMtools functions will perfectly work on it and with the information that you really want!
 
-At this point, is important to mention that it is possible to subset all the results related to a specific taxon/function/bin. The result is an object with the same structure described previously, but only with the information related to the selected feature. The best of it: you can make the same plots than before, but just with the information that you really want.
-
-## 3.1  Explore a specific taxon
-
-We select the taxon 'Proteobacteria' at the phylum level and plot the taxonomy at the genus level and the most abundant functions:  
+### 2.3.1.  Explore a specific taxon
+We decided to pick up all contigs from 'Proteobacteria' and plot their taxonomy at the genus level and their most abundant functions:  
 
 ```R  
 proteo=subsetTax(Hadza, 'phylum',tax='Proteobacteria', rescale_copy_number = F)
@@ -199,19 +195,18 @@ plotTaxonomy(proteo, 'genus','percent', N=10, rescale = T, others = T)
 
 ![Fig12_Hadza16_proteo_Tax.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig12_Hadza16_proteo_Tax.svg)
 
-*Taxonomy at genus level from the Proteobacteria subset*
+*Taxonomy barplot at the genus level of the 'Proteobacteria' subset.*
 
 ```R  
 plotFunctions(proteo, fun_level = 'KEGG',count = 'copy_number')
 ```
 
 ![Fig9_Hadza16_proteo_Fun.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig9_Hadza16_proteo_Fun.svg)
-*KEGG functional profile using copy number*
+*KEGG functional profile using copy number of the 'Proteobacteria' subset.*
 
 
-## 3.2: Study specific functions
-
-In this case, we do a subset of all the functions that contains the word 'antibiotic' and plot taxa involve with them:
+### 2.3.2. Study specific functions
+In this case, we subset all the genes whose functional annotations contain the word 'antibiotic':
 
 ```R
 antibiotic = subsetFun(Hadza, fun = 'antibiotic', rescale_copy_number = F) 
@@ -220,19 +215,18 @@ plotTaxonomy(antibiotic, 'genus','percent', N = 10, rescale = T, others = T)
 
 ![Fig11_Hadza16_antiobiotic_Tax.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig11_Hadza16_antiobiotic_Tax.svg)
 
-*Taxonomy based on antibiotic subset*
+*Taxonomy barplot based on the 'antibiotic' subset.*
 
 ```R
 plotFunctions(proteo, fun_level = 'KEGG',count = 'tpm')
 ```
 ![Fig15_Hadza16_antibiotic_Fun.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig15_Hadza16_antibiotic_Fun.svg)
 
-*Plot TPM of most abundant KEGGs from antibiotic subset*  
+*KEGG functional profile using TPM of the 'antibiotic' subset.*  
 
 ***
-## 3.3: Combine different subsets!  
-
-Eg: Subset contigs with genes from carbohydrates metabolism of *Bacteroidetes* and genes related with Amino acid metabolism of *Proteobacteria*  
+## 2.3.3. Combine different subsets!  
+Eg: Subset genes from carbohydrates metabolism of *Bacteroidetes* and from Amino acid metabolism of *Proteobacteria*.  
 
 ```R
 bacteroidetes = subsetTax(Hadza, 'phylum','Bacteroidetes')
@@ -247,40 +241,36 @@ plotTaxonomy(bact_carbo_proteo_amino, 'phylum','percent', N = 10, rescale = T, o
 ```
 ![Fig16_Hadza16_combine_Tax_ProteoBacteroidetes.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig16_Hadza16_combine_Tax_ProteoBacteroidetes.svg)
 
-*Taxonomy at phylum level from Carbohydrates metabolism of Bacteroidetes and Amino acid metabolism of Proteobacteria subset*  
+*Taxonomy barplot at the phylum level of the 'Carbohydrates metabolism of Bacteroidetes and Amino acid metabolism of Proteobacteria' subset.*  
 
 ```R
 plotFunctions(bact_carbo_proteo_amino, fun_level = 'KEGG', count = 'tpm')
 ```
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig17_Hadza16_combine_Fun_CarboAmino.svg) 
 
-*TPM of most abundant KEGGs from from Carbohydrates metabolism of Bacteroidetes and Amino acid metabolism of Proteobacteria subset*  
+*TPM of most abundant KEGGs of the 'Carbohydrates metabolism of Bacteroidetes and Amino acid metabolism of Proteobacteria' subset.*  
 
 ***
-# 4: Export results  
-
-## 4.1 Export table  
-If you don't feel comfortable using R, you can export your tables and open them with *Excel* or *LibreOffice Calc*:    
+## 2.4. Export results  
+### 2.4.1 Export table  
+If you don't feel comfortable using R, you have the option to export your tables in *tsv* format, which can be opened by different software such as *Excel* or *LibreOffice Calc*:    
 
 ```R
 exportTable(bact_carbo_proteo_amino$functions$COG$tpm, 'Hadza_COG.tsv')  
 ```
 
-## 4.2 Export Krona  
+### 2.4.2. Export Krona  
+If you prefer exploring your results through Krona charts:  
 
-If you prefer exploring your results with Krona charts, now, you can!:  
-    
 ```R
-exportKrona(Hadza)
+    exportKrona(Hadza)
 ```
 ![Krona.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Krona.png) 
-*Snapshot of Hadza Krona chart*  
+*Snapshot of a Krona chart.*  
 
-## 4.3 Export Pathways  
-
-Other useful feature is the option of analyzing KEGG pathways, by this way, you can check if a KEGG pathway is complete or not in a specific sample or all of them: 
-
-Eg: KEGG PATHWAY: ko00626 'Naphthalene degradation'  
+### 2.4.3 Export Pathways  
+Other convenient function is the option of analyzing KEGG pathways. Clear up any doubts checking if a KEGG pathway is complete or not in one or all the samples.
+Eg: KEGG PATHWAY: ko00626 'Naphthalene degradation.'  
 
 ```R
 exportPathway(Hadza, "00626", output_suffix = "naphtalene.degradation")
@@ -288,29 +278,13 @@ exportPathway(Hadza, "00626", output_suffix = "naphtalene.degradation")
 
 ![ko00626.naphtalene.degradation.multi.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/ko00626.naphtalene.degradation.multi.png)
 
-*Naphthalene degradation pathway for all samples. Red coloured enzymes are present in the data. The area coloured depend on the number of samples*  
-
-```R
-exportPathway(Hadza, "00626", output_suffix = "H15.naphtalene.degradation", samples = 'H15')
-```
-
-![ko00626.H15.naphtalene.degradation.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/ko00626.H15.naphtalene.degradation.png) 
-*Nahpthalene degradation pathway in sample 'H15'. Red coloured enzymes are present in this sample.*  
-
-```R
-exportPathway(Hadza, "00626", output_suffix = "IT5.naphtalene.degradation", samples = 'IT5')
-```
-
-![ko00626.IT5.naphtalene.degradation.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/ko00626.IT5.naphtalene.degradation.png)
-
-*Naphthalene degradation pathway for sample 'IT5'. Red coloured enzymes are present in this sample.*    
+*Naphthalene degradation pathway. Red coloured KEGGs are present. The proportion of the coloured are depend on the number of samples in which that KEGG is present.*  
 
 ***
-# 5: Use other R packages  
+## 2.5. Use other R packages  
+Are you wondering how to use the SQM Object with other packages? Keep on reading!
 
-Are you wondering how to use SQM Object with other packages? Keep on reading!
-
-## 5.1: Diferencial abundances with DESeq2  
+### 2.5.1: Diferencial abundances with DESeq2  
 
 What functions are more abundant in Hadza? We use DESeq2 package to analyse which functions are significantly more abundant in Hadza or Italians samples. All you have to do is select the matrix with your data from the SQM object and make a metadata table:
 
