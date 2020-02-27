@@ -1,5 +1,5 @@
 You have just run SqueezeMeta and now you are ready to analyze the results.
-But... there are too many worthy tables!
+But... there are too many useful tables!
 How can you face them? Try the R SQMtools package to  explore with ease your results with R!  
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/workflow_SQMtools.png)
@@ -105,7 +105,7 @@ Now, we are ready to explore our SQM project!
 ***
 # 1: Who is there?
 
-Plot taxonomy at phylum and family levels:
+Plot taxonomy at the phylum and family levels:
 
 ```R
 plotTaxonomy(Hadza, rank='phylum', count='percent')
@@ -113,7 +113,7 @@ plotTaxonomy(Hadza, rank='phylum', count='percent')
 
 ![Fig1_Hadza16_phylum.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig1_Hadza16_phylum.svg)
 
-*Taxonomy at phylum level*
+*Taxonomy barplot at the phylum level.*
 
 ```R
 plotTaxonomy(Hadza, rank='family', count='percent')
@@ -121,11 +121,13 @@ plotTaxonomy(Hadza, rank='family', count='percent')
 
 ![Fig2_Hadza16_family.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig2_Hadza16_family.svg)
 
-**Note: you can save the plot using R functions. Check their documentation for more options!**
+*Taxonomy barplot at the family level.*
+
+**Note: save your plots using R functions, please check the documentation!**
 ```R
 # Option A
 #Save a svg/png file
-svg('Fig1.svg') # To save a png, it would be png('Fig1.png')
+svg('myfigure.svg') # To save a png, it would be png('myfigure.png')
 plotTaxonomy(Hadza, rank='family', count='percent') #Plot
 dev.off()
 
@@ -133,28 +135,18 @@ dev.off()
 #Use ggplot2
 library(ggplot2)
 image = plotTaxonomy(Hadza, rank='family', count='percent')
-ggsave(file='Fig1.svg', plot = image, width=10, height=8) #svg, maybe you need 'svglite' library
-ggsave(file='Fig1.png', plot = image, width=10, height=8) #png
+ggsave(file='myfigure.svg', plot = image, width=10, height=8) #svg
+ggsave(file='myfigure.png', plot = image, width=10, height=8) #png
 ```
-
-*Taxonomy at family level*
-
-As it can be observed, there are some differences:  
-- *Firmicutes*: are present in both, but they are more abundant in the microbiome of italians  
-- *Bacteroidetes*: are present in both with different abundances 
-- *Proteobacteria & Spirochaetes*: are more abundant in the microbiome of Hadza people although there are variations among samples  
-- *Actinobacteria*: are more abundant in italian microbiomes.  
-
-But don't settle for this! We provide you with some extra features such as customizing colors, scaling percentages, choosing the most abundant or your most favourite taxa, plotting or not the 'Unclassified' or grouping the less abundant taxa in the category 'Other'.  
-
+But don't settle for this! We provide you with some extra features to customize the colours, scale percentages, choose the most abundant, or your favourite, taxa, plot or not the 'Unclassified' (contigs or genes that have not been taxonomically annotated) or the 'Other' taxon (an artificial taxon that groups the less abundant taxa).  
 
 ```R
-# Choosing taxa without rescaling and without 'Other'
+# Picking up taxa without rescaling and without 'Other'
 plotTaxonomy(Hadza, rank='phylum', count='percent', tax = c('Proteobacteria','Actinobacteria','Spirochaetes'), rescale = F, color = c('yellowgreen','tan3','cornflowerblue'), others = F)
 ```
 ![Fig4_Hadza16_tax.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig4_Hadza16_tax.svg)
 
-*Proteobacteria, Actinobacteria and Spirochaetes percentages without rescaling and regarding the rest of taxa*
+*Taxonomy barplot of chosen taxa without rescaling percentages and without the 'Other' taxon.*
 
 ```R
 # Choosing taxa rescaling and without 'Other'
@@ -163,7 +155,7 @@ plotTaxonomy(Hadza, rank='phylum', count='percent', tax=c('Proteobacteria','Acti
 
 ![Fig5_Hadza16_taxrescale.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig5_Hadza16_taxrescale.svg)
 
-*Proteobacteria, Actinobacteria and Spirochaetes percentages rescaling and without regarding the rest of taxa*
+*Taxonomy barplot of chosen taxa rescaling percentages but without the 'Other' taxon.*
 
 ***
 # 2: What are they doing?
