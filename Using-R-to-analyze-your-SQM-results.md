@@ -284,9 +284,8 @@ exportPathway(Hadza, "00626", output_suffix = "naphtalene.degradation")
 ## 2.5. Use other R packages  
 Are you wondering how to use the SQM Object with other packages? Keep on reading!
 
-### 2.5.1: Diferencial abundances with DESeq2  
-
-What functions are more abundant in Hadza? We use DESeq2 package to analyse which functions are significantly more abundant in Hadza or Italians samples. All you have to do is select the matrix with your data from the SQM object and make a metadata table:
+### 2.5.1. Diferencial abundances with DESeq2  
+Which functions are more abundant in the project? We use the DESeq2 package to analyze which functions are significantly more abundant in Hadza or Italians samples. All you have to do is select the matrix with your data from the SQM object and make a metadata dataframe:
 
 ```R
 # Tutorial based on http://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html
@@ -308,75 +307,21 @@ dds$condition=factor(dds$condition, levels=c('H','I'))
 # Run DESeq2
 dds2=DESeq(dds)
 results=results(dds2, name='condition_I_vs_H')
-results[1:5,1:5]
-```
-```
-    log2 fold change (MLE): condition I vs H 
-Wald test p-value: condition I vs H 
-DataFrame with 5 rows and 5 columns
-               baseMean    log2FoldChange             lfcSE              stat               pvalue
-              <numeric>         <numeric>         <numeric>         <numeric>            <numeric>
-K00001 1291.23985741725 0.607909570804815 0.174959389468554  3.47457528659287 0.000511662759798177
-K00002  438.09286254096 0.428245565866492 0.324981571370765  1.31775338540017     0.18758621704758
-K00003 2998.97560834527 0.724482191630482 0.132633790762336  5.46227463956501 4.70072086587592e-08
-K00004 162.595228653983 0.289371994908989 0.636193096156962 0.454849316437088    0.649217647981264
-K00005  1108.8180367457 0.713301028333766  0.28072279365329  2.54094446357903   0.0110553478455059
-```
-Is there a differential abundance in KEGG: K02027, K10118, K10119 that are related to the use of raffinose/melibiose/stachyose and other sugars? (For example, we set the adjusted p value cutoff to 0.01, but other values can be set)
- 
-```R  
-results['K02027',] #no
-```
-``` 
-    log2 fold change (MLE): condition I vs H 
-Wald test p-value: condition I vs H 
-DataFrame with 1 row and 6 columns
-               baseMean    log2FoldChange             lfcSE             stat             pvalue               padj
-              <numeric>         <numeric>         <numeric>        <numeric>          <numeric>          <numeric>
-K02027 6932.65361062018 0.521539230808622 0.206597520473156 2.52442154007549 0.0115888870972568 0.0270043621500422
-```
-
-```R
-results['K10118',] # yes
-```
-```
-    log2 fold change (MLE): condition I vs H 
-Wald test p-value: condition I vs H 
-DataFrame with 1 row and 6 columns
-               baseMean  log2FoldChange             lfcSE             stat               pvalue                 padj
-              <numeric>       <numeric>         <numeric>        <numeric>            <numeric>            <numeric>
-K10118 3716.44778889472 1.3285492725551 0.254716482929745 5.21579623459834 1.83029292769255e-07 2.21304473863021e-06
-```
-```R
-results['K10119',] # yes
-```
-```
-log2 fold change (MLE): condition I vs H 
-Wald test p-value: condition I vs H 
-DataFrame with 1 row and 6 columns
-               baseMean   log2FoldChange             lfcSE             stat               pvalue                 padj
-              <numeric>        <numeric>         <numeric>        <numeric>            <numeric>            <numeric>
-K10119 3725.85752286899 1.33302746659778 0.253344763315841 5.26171312621888 1.42719326262688e-07 1.76004697371128e-06
-```
-```R
-# Order results according to their pval and their log2FoldChange
-resOrder = results[order(results$pvalue, results$log2FoldChange),]
 plotMA(results, ylim=c(-2,2))
 ```
 
 ![Fig7_Hadza16_deseq.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig7_Hadza16_deseq.svg)
 
-*DESeq2, plotMA: shows the log2 fold changes of KEGGs over the mean of normalized counts for all the samples in the data. Points will be colored red if the adjusted p value is less than 0.1. Points which fall out of the window are plotted as open triangles pointing either up or down.*  
+*Gene differential abundance using DESeq2. Red coloured points are those with an adjusted p value lower than 0.1. Points which fall out of the window are plotted as open triangles pointing either up or down.*  
 
   
-## 5.2: Comparing samples using ordination methods with vegan R package  
-
-Sometimes, it is useful to make an ordination plot or a cluster of your samples according to their similarity. If you use 'vegan' package, you only have to take into account that you need to transpose the data.  
+### 2.5.2. Use the vegan package with the SQM Object 
+Sometimes, it is useful to make an ordination plot or a cluster of your samples according to their similarity. If you use the 'vegan' package, you only have to take into account that you need to transpose the data.  
 
 ```R
 library('vegan')
 ordination_data=t(Hadza$taxa$family$percent)
-MDS=metaMDS(ordination_data)
+NMDS=metaMDS(ordination_data)
 with(metadata, levels(condition))
 colvec=c('cornflowerblue','yellowgreen')
 plot(MDS, display='sites')
@@ -386,13 +331,13 @@ with(metadata, legend('topright', legend = levels(condition), col = colvec, pch 
 
 ![NMDS.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/NMDS.svg)
 
-*Ordination methods (MDS) from SQMObject*  
+*NMDS Ordination*  
 
 # The end
 
-This tutorial provides you with some examples. Now you have a tool to explore the basic information contained in your results, but this is just the beginning of the analysis. The next step is to continue examining your results, good luck!!
+This tutorial provides you with some examples. Now you have a tool to explore your SQM project even though you don't know so much about R. Good luck!!
 
-**Note: you can save your  R workspace**
+**Note: Save your  R workspace**
 ```R
 save.image('mySession.RData') #Save  R workspace
 load('mySession.RData') #Load a previous  R workspace
