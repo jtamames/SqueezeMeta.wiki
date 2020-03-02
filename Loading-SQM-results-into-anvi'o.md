@@ -125,7 +125,7 @@ Given that we are working using SQM results, we just have one default collection
 
 This view shows you the number of bins, their completitude and redundancy (http://merenlab.org/2016/06/09/assessing-completion-and-contamination-of-MAGs/) and the abundance of each bin in each sample.
 
-![Figure8_DAS.svg](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/Figure8_DAS.svg)
+![Figure8_DAS.svg](https://github.com/jtamames/SqueezeMeta/blob/images/anvio_figures/Figure8_DAS.png)
 
 *Fig. 9: View of all the bins of the project.*  
 
