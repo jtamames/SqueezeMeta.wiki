@@ -2,7 +2,7 @@ You have just run SqueezeMeta and now you are ready to analyze the results.
 But... there are too many useful tables!
 How can you face them? Try the R SQMtools package to  explore with ease your results with R!  
 
-![](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/workflow_SQMtools.png)
+![](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/sqm2r_schema.jpg)
 *Basic workflow of SQMtools package.*  
 
 All the functions and options are fully explained in the manual of this package, but for simplicity we provide some examples here.  
@@ -23,7 +23,7 @@ Hadza = loadSQM('/media/disk6/natalia/Hadza16')
 
 This function creates a SQM object that gathers all the most valuable information of the SQM project. The structure of this object is shown down below. To access to all this data you would have need to open and parse at least three different tables! 
 
-![SQM_object.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/SQM_object.png)
+![SQM_object.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/R_structure.jpg)
  
 *SQM Object structure*  
 
