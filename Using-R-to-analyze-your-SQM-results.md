@@ -324,8 +324,8 @@ ordination_data=t(Hadza$taxa$family$percent)
 NMDS=metaMDS(ordination_data)
 with(metadata, levels(condition))
 colvec=c('cornflowerblue','yellowgreen')
-plot(MDS, display='sites')
-with(metadata, points(MDS, display = 'sites', col = colvec[condition], pch = 19))
+plot(NMDS, display='sites')
+with(metadata, points(NMDS, display = 'sites', col = colvec[condition], pch = 19))
 with(metadata, legend('topright', legend = levels(condition), col = colvec, pch = 21, pt.bg = colvec))
 ```
 
