@@ -250,20 +250,21 @@ plotFunctions(aromatic_aa, fun_level = 'KEGG', count = 'tpm')
 
 *Most abundant KEGGs in the ‘aromatic_aa’ subset. The abundance of each function (KEGG) is counted in TPM (‘transcripts per million’), genes from each function per million genes in the whole metagenome.*
 
-The function subsetFun also accepts regular expressions if the parameter *fixed = F*:
+The function *subsetFun* also accepts regular expressions if the parameter *fixed = F*:
 
 ```R
 # Select genes annotated with K06001 OR K01696
 trp_synthesis = subsetFun(Hadza, fun = 'K06001|K01696', fixed = F)
 ```
 
-```
+```R
 plotTaxonomy(trp_synthesis, rank = 'genus')
 ```
 ![trp_synthase.genus.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/trp_synthase.genus.png)
 
 *Taxonomy barplot at the genus rank of the genes annotated with the K06001 or the K01696 KEGGs.*
-```
+
+```R
 plotFunctions(trp_synthesis)
 ```
 ![trp_synthase.tpm.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/trp_synthase.tpm.png)
