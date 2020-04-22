@@ -269,16 +269,44 @@ If you prefer exploring your results through Krona charts:
 *Snapshot of a Krona chart.*  
 
 ### 2.4.3 Export Pathways  
-Other convenient function is the option of analyzing KEGG pathways. Clear up any doubts checking if a KEGG pathway is complete or not in one or all the samples.
-Eg: KEGG PATHWAY: ko00626 'Naphthalene degradation.'  
+Other convenient function is the option of analyzing KEGG pathways. Clear up any doubt by checking if a KEGG pathway is complete or not in one or all the samples.
+Eg: KEGG PATHWAY: ko00400 'Phenylalanine, tyrosine and tryptophan biosynthesis'  .
 
 ```R
-exportPathway(Hadza, "00626", output_suffix = "naphtalene.degradation")
+# To know if a KEGG is present or not in one sample,
+# you can provide a vector of colors.
+# Colors must be in the same order that samples
+# To distinguish between Hadza and Italians:
+# Repeat one color 8 times because the first 8 samples are from Hadza.
+# The next 8 samples are from Italians, repeat their color.
+colors = c(rep('#006682', 8), rep('#c26e00', 8))
+exportPathway(Hadza, '00400', output_suffix = 'aromatic_aa', sample_colors = colors, max_scale_value = 3, count= 'copy_number')
 ```
 
-![ko00626.naphtalene.degradation.multi.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/ko00626.naphtalene.degradation.multi.png)
+![ko00400.aromatic_aa.multi.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/ko00400.aromatic_aa.multi.png)
 
-*Naphthalene degradation pathway. Red coloured KEGGs are present. The proportion of the coloured are depend on the number of samples in which that KEGG is present.*  
+*Phenylalanine, tyrosine and tryptophan biosynthesis. Each square is an enzyme and it is divided in so many parts as samples are in the metagenome. Each enzyme is linked to one or more KEGGs. If the enzyme is present in one sample, its division is colored with the color of that sample. Hadza samples are shown in blue and Italian  ones in orange. The hue of the color depends on the value: the darkest colors imply a copy number ≥ 3. White is for not present enzymes.*  
+
+Also, it is possible to visualize the log2 fold-change of the KEGG abundances among two categories. This will help you to know if an enzyme is more abundant in one category (Hadza) or in the other (Italy):
+
+```R
+# To calculate the log-fold change of a KEGG, you can provide a list of vectors.
+# One vector with the samples names by condition:
+#Hadza samples
+H.samples = Hadza$misc$samples[grep('H', Hadza$misc$samples)]
+IT.samples = Hadza$misc$samples[grep('IT', Hadza$misc$samples)]
+condition = list(H.samples, IT.samples)
+# Choose one color per condition
+colors = c('#006682', '#c26e00')
+# Plot log2 fold changes using copy number abundances in the selected KEGG pathway:
+exportPathway(Hadza, '00400', output_suffix = 'aromatic_aa.log2FC', fold_change_colors = colors, fold_change_groups = condition, count ='copy_number', max_scale_value = 1.5)
+```
+![ko00400.aromatic_aa.multi.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/ko00400.aromatic_aa.copy_number.log2fc.png)
+
+*Phenylalanine, tyrosine and tryptophan biosynthesis. Each square is an enzyme. The hue of the
+color depends on the value of the log-fold-change calculated using copy numbers: the darkest orange implies a
+log-fold-change value ≥ 1.5 (more abundant in Italian samples) and the darkest blue a log-fold-change ≤ -1.5
+(more abundant in Hadza samples). White is for not present enzymes.*   
 
 ***
 ## 2.5. Use other R packages  
@@ -320,19 +348,47 @@ Sometimes, it is useful to make an ordination plot or a cluster of your samples 
 
 ```R
 library('vegan')
-ordination_data=t(Hadza$taxa$family$percent)
-NMDS=metaMDS(ordination_data)
-with(metadata, levels(condition))
-colvec=c('cornflowerblue','yellowgreen')
-plot(NMDS, display='sites')
-with(metadata, points(NMDS, display = 'sites', col = colvec[condition], pch = 19))
+metadata = as.data.frame(c(rep('Hadza', 8), rep('Italy', 8)))
+rownames(metadata) = colnames(Hadza$functions$KEGG$tpm)
+colnames(metadata) = 'condition'
+# Tranpose the matrix to have samples in rows.
+kegg_tpm = t(Hadza$functions$KEGG$tpm)
+MDS = metaMDS(kegg_tpm)
+colvec = c('#006682','#c26e00') # colors
+plot(MDS, display = 'sites')
+with(metadata, points(MDS, display = 'sites', col = colvec[condition], pch = 19))
 with(metadata, legend('topright', legend = levels(condition), col = colvec, pch = 21, pt.bg = colvec))
 ```
 
-![NMDS.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/NMDS.svg)
+![NMDS.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Hadza.kegg.nmds.tpm.png)
 
-*NMDS Ordination*  
+*Non-metric multidimensional scaling (NMDS) ordination using KEGGs.*  
 
+Additionally, you can run different statistical tests like (eg: PERMANOVA test) to know if some variable (like the location) is affecting the clustering of samples in the ordination:
+
+```R
+library('vegan')
+metadata = as.data.frame(c(rep('Hadza', 8), rep('Italy', 8)))
+rownames(metadata) = colnames(Hadza$functions$KEGG$tpm)
+colnames(metadata) = 'condition'
+# Tranpose the matrix to have samples in rows.
+kegg_tpm = t(Hadza$functions$KEGG$tpm)
+country = c(rep('Hadza', 8), rep('Italy', 8))
+adonis(kegg_tpm~country)
+Call :
+    adonis (formula = kegg_tpm ~ country)
+    Permutation : free
+    Number of permutation: 999
+    Terms added sequentially (first to last)
+              Df SumsOfSqs  MeanSqs F.Model  R2      Pr(>F)
+country       1  0.034942   0.034942 7.9894 0.36333 0.001 ***
+Residuals     14 0.061231   0.004374        0.63667
+Total         15 0.096173                   1.00000
+---
+Signif. codes:
+0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+According to this, samples from the same location are more similar in their functional annotations (KEGGs).
 # The end
 
 This tutorial provides you with some examples. Now you have a tool to explore your SQM project even though you don't know so much about R. Good luck!!
