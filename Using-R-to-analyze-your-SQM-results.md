@@ -264,13 +264,6 @@ plotTaxonomy(trp_synthesis, rank = 'genus')
 
 *Taxonomy barplot at the genus rank of the genes annotated with the K06001 or the K01696 KEGGs.*
 
-```R
-plotFunctions(trp_synthesis)
-```
-![trp_synthase.tpm.png](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/trp_synthase.tpm.png)
-
-*Abundances in TPM of the KEGGs K06001 or the K01696 KEGGs.*
-
 ***
 ## 2.3.3. Explore a specific bin
 And if you are interested in bins, you can subset them from the SQM object:
