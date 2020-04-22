@@ -112,7 +112,7 @@ plotTaxonomy(Hadza, rank='phylum', count='percent')
 
 ![Fig1_Hadza16_phylum.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig1_Hadza16_phylum.svg)
 
-*Taxonomy barplot at the phylum level.*
+*Taxonomy barplot at the phylum level. The abundance of each taxonomic group in the whole metagenome is shown in percentages.*
 
 ```R
 plotTaxonomy(Hadza, rank='family', count='percent')
@@ -165,7 +165,7 @@ plotFunctions(Hadza, fun_level = 'KEGG', count = 'tpm', N = 15)
 ```
 ![Fig6_Hadza16_KEGG_TPM.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig6_Hadza16_KEGG_TPM.svg)
 
-*KEGG functional profile.*
+*Most abundant KEGGs. The abundance of each function (KEGG) is counted in TPM (‘transcripts per million’), genes from each function per million genes in the whole metagenome.*
 
 You may find something useful analyzing some KEGGs with more detail. We observe that KEGG 'K07133', which is an 'Uncharacterised protein', has a higher abundance in Hadza samples. Which is the protein sequence annotated with this KEGG?  
 
@@ -175,6 +175,7 @@ orf = Hadza$orfs$table[Hadza$orfs$table$`KEGG ID` == 'K07133', 1:15] # see COGs,
 # Extract the sequence
 sequence=Hadza$orfs$seqs[rownames(orf)]
 ```
+
 ```
 megahit_1163508_371-1111 
 "MVEKSNIDMLNRKIYSYLRDFFETEKKALLVSGARQVGKTFAIRKVGAECFADVVEFNFLNNPKYREAFKSPSDAKEILLRLSALAEKKLIPGTTLVFFDEVQECPEMVTAIKFLVEEGSYRYVMSGSLLGVELKDIRSVPVGYMAERDENYKVEGYEKGMQRFYAYLSLFTMSMLGLVVATNIFQMYLFWELVGVCSYLLIGFYYPKHAAVHASKKAFKKLELDPPSHLATRCAMGTSHSYRHHR*" 
@@ -195,14 +196,14 @@ plotTaxonomy(proteo, 'genus','percent', N=10, rescale = T, others = T)
 
 ![Fig12_Hadza16_proteo_Tax.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig12_Hadza16_proteo_Tax.svg)
 
-*Taxonomy barplot at the genus level of the 'Proteobacteria' subset.*
+*Taxonomy barplot at the genus level of the 'Proteobacteria' subset. The abundance percentage of Proteobacteria is relative to the whole metagenome*
 
 ```R  
 plotFunctions(proteo, fun_level = 'KEGG',count = 'copy_number')
 ```
 
 ![Fig9_Hadza16_proteo_Fun.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig9_Hadza16_proteo_Fun.svg)
-*KEGG functional profile using copy number of the 'Proteobacteria' subset.*
+*KEGG functional profile using copy number of the 'Proteobacteria' subset. The abundance of each function (KEGG) is counted in copy numbers (the average copies of each function per genome in the whole metagenome).*
 
 
 ### 2.3.2. Study specific functions
@@ -215,17 +216,55 @@ plotTaxonomy(antibiotic, 'genus','percent', N = 10, rescale = T, others = T)
 
 ![Fig11_Hadza16_antiobiotic_Tax.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig11_Hadza16_antiobiotic_Tax.svg)
 
-*Taxonomy barplot based on the 'antibiotic' subset.*
+*Taxonomy barplot based on the 'antibiotic' subset. The barplot shows the taxonomic distribution and percentage in the different samples of the ORFs containing functions whose annotations include the word 'antibiotic'.*
 
 ```R
-plotFunctions(proteo, fun_level = 'KEGG',count = 'tpm')
+plotFunctions(antibiotic, fun_level = 'KEGG',count = 'tpm')
 ```
 ![Fig15_Hadza16_antibiotic_Fun.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/Fig15_Hadza16_antibiotic_Fun.svg)
 
 *KEGG functional profile using TPM of the 'antibiotic' subset.*  
 
+**Also, you can subset all the genes related to a particular KEGG pathway.** Ex: 
+
+```R
+aromatic_aa = subsetFun(Hadza, fun = 'Phenylalanine, tyrosine and tryptophan biosynthesis', rescale_tpm = F,rescale_copy_number = F)
+```
+
+This is useful to analyze which taxa are involved in a specific KEGG pathway:
+
+```R
+# Plot taxonomy
+plotTaxonomy(aromatic_aa, 'genus', 'percent', N = 10, rescale = F, others = T)
+```
+
+![](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/aromatic_aa.genus.percent.svg)
+
+*Taxonomy barplot at the genus level of the ‘aromatic_aa’ subset. The barplot shows the taxonomic distribution and percentage in the different samples of the ORFs containing functions from the ‘Phenylalanine,tyrosine and tryptophan biosynthesis’ KEGG pathway.*
+
+```R
+plotFunctions(aromatic_aa, fun_level = 'KEGG', count = 'tpm')
+```
+
+![aromatic_aa.kegg.tpm.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/aromatic_aa.kegg.tpm.svg)
+
+*Most abundant KEGGs in the ‘aromatic_aa’ subset. The abundance of each function (KEGG) is counted in TPM (‘transcripts per million’), genes from each function per million genes in the whole metagenome.*
+
 ***
-## 2.3.3. Combine different subsets!  
+## 2.3.3. Explore a specific bin
+And if you are interested in bins, you can subset them from the SQM object:
+
+```R
+maxbin005 = subsetBins(Hadza, 'maxbin.005.fasta.contigs' )
+# Plot functions
+plotFunctions(maxbin005, fun_level = 'KEGG', count = 'tpm')
+```
+![maxbin005.kegg.tpm.svg](https://github.com/jtamames/SqueezeMeta/blob/images/R_figures/maxbin005.kegg.tpm.svg)
+
+*Most abundant KEGGs in the ‘maxbin005’ subset. The abundance of each KEGG is counted in TPM.*
+
+***
+## 2.3.4. Combine different subsets!  
 Eg: Subset genes from carbohydrates metabolism of *Bacteroidetes* and from Amino acid metabolism of *Proteobacteria*.  
 
 ```R
@@ -364,7 +403,7 @@ with(metadata, legend('topright', legend = levels(condition), col = colvec, pch 
 
 *Non-metric multidimensional scaling (NMDS) ordination using KEGGs.*  
 
-Additionally, you can run different statistical tests like (eg: PERMANOVA test) to know if some variable (like the location) is affecting the clustering of samples in the ordination:
+Additionally, you can run different statistical tests (eg: PERMANOVA test) to know if some variable (like the location) is affecting the clustering of samples in the ordination:
 
 ```R
 library('vegan')
