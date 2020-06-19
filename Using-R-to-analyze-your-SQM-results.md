@@ -19,7 +19,7 @@ First of all, load the SQMtools R package and your data:
 ```R 
 library('SQMtools')
 Hadza = loadSQM('/media/disk6/natalia/Hadza16')
-# Now, there is a faster alternative to load your data if your project is large:
+# Now, there is a faster option to load your data if your project is large:
 Hadza = loadSQM('/media/disk6/natalia/Hadza16', engine = 'data.table')
 ```
 
