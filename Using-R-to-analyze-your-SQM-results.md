@@ -19,6 +19,8 @@ First of all, load the SQMtools R package and your data:
 ```R 
 library('SQMtools')
 Hadza = loadSQM('/media/disk6/natalia/Hadza16')
+# Now, there is a faster alternative to load your data if your project is large:
+Hadza = loadSQM('/media/disk6/natalia/Hadza16', engine = 'data.table')
 ```
 
 This function creates a SQM object that gathers all the most valuable information of the SQM project. The structure of this object is shown down below. To access to all this data you would have need to open and parse at least three different tables! 
