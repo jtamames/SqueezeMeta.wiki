@@ -139,6 +139,11 @@ If you want to focus on an specific bin. Eg: 'maxbin_005_fasta_contigs. You can 
 
 Interactive views of anvi'o are really powerful and you can customize your plots with the most relevant info for you. So the best thing you can do is trying it!  
 
+# Find more information about #
+The SqueezeMeta paper at: https://www.frontiersin.org/articles/10.3389/fmicb.2018.03349/full    
+The SQMtools paper at: https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-020-03703-2
+
+
 ***
 # Bonus for anvi-filter.py: Rules queries:  
 **QUERY SYNTAX:**
