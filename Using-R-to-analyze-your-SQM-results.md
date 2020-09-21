@@ -453,3 +453,8 @@ This tutorial provides you with some examples. Now you have a tool to explore yo
 save.image('mySession.RData') #Save  R workspace
 load('mySession.RData') #Load a previous  R workspace
 ```
+
+# Find more information about #
+The SqueezeMeta paper at: https://www.frontiersin.org/articles/10.3389/fmicb.2018.03349/full    
+The SQMtools paper at: https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-020-03703-2
+
