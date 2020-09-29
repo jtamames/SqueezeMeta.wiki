@@ -3,7 +3,7 @@ Sequential mode treats separately each sample (specified in the samples file). T
 
 When to use each of the three methods? 
 
-Sequential mode if useful when you have just one sample, do not intend to compare results between samples, or have disparate samples where coassembly is not possible. The performance of this mode is usually lower than the other methods (see the SqueezeMeta paper in [Frontiers](https://www.frontiersin.org/articles/10.3389/fmicb.2018.03349) for an example) and you will lost the important binning information.
+Sequential mode if useful when you have just one sample, do not intend to compare results between samples, or have disparate samples where coassembly is not possible. The performance of this mode is usually lower than the other methods (see the SqueezeMeta paper in [Frontiers](https://www.frontiersin.org/articles/10.3389/fmicb.2018.03349) for an example). Binning will often require additional processing (de-replication) to recognize the instances of the same bin in different samples. See for instance [this paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5702732/).
 
 Coassembly mode is the recommended method when having more than one sample. Working simultaneously with all reads makes the assembly step to improve, and you will likely have nice contigs and nice bins. But often coassembly is computationally demanding. If you have several (big) samples, or not extensive computational resources, it is possible that the coassembly fails.
 
