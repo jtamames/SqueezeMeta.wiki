@@ -1,7 +1,7 @@
 SqueezeMeta can be run in three modes: sequential, coassembly and merged. 
 Sequential mode treats separately each sample (specified in the samples file). Therefore, binning is not available with this mode, since the installed binning methods make use of the differential contig abundance in different samples. Coassembly mode creates a pool with all the reads from all the samples and assemble them together. Merged mode assembles eaxch sample separately, and then merges the resulting contigs to get a single coassembly.
 
-When to use each of the three methods? 
+When to use each of the four methods? 
 
 Sequential mode if useful when you have just one sample, do not intend to compare results between samples, or have disparate samples where coassembly is not possible. The performance of this mode is usually lower than the other methods (see the SqueezeMeta paper in [Frontiers](https://www.frontiersin.org/articles/10.3389/fmicb.2018.03349) for an example). Binning will often require additional processing (de-replication) to recognize the instances of the same bin in different samples. See for instance [this paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5702732/).
 
