@@ -16,7 +16,7 @@ We have used 16 samples from Hadza hunter-gatherer and italians gut microbiomes 
 # 1: Activate the anvi'o environment 
 Look anvi'o webpage (http://merenlab.org/2016/06/26/installation-v2/) and find out how to activate it. This step depends on how and where you have installed it.  
  
-    conda activate anvio-6.1
+    conda activate anvio-7 # we also support anvio 6.2
  
 ***
 # 2: Load SQM results into anvi'o: the *anvi-load-sqm.py* script
