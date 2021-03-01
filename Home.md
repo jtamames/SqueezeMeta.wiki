@@ -11,7 +11,7 @@ We aren't really that good at making wikis (yet). This said, we have compiled a 
 - [When to use each of the SqueezeMeta modes](https://github.com/jtamames/SqueezeMeta/wiki/When-to-use-each-of-the-SqueezeMeta-modes)
 - [Combining metagenomes and metatranscriptomes with SqueezeMeta](https://github.com/jtamames/SqueezeMeta/wiki/Combining-metagenomes-and-metatranscriptomes-with-SqueezeMeta)
 - [Looking (exhaustively) for a particular function](https://github.com/jtamames/SqueezeMeta/wiki/Looking-(exhaustively)--for-a-particular-function)
-- [Some papers using SqueezeMeta (non-comprehensive list)]https://github.com/jtamames/SqueezeMeta/wiki/Some-papers-using-SqueezeMeta-(non-comprehensive-list)
+- [Some papers using SqueezeMeta (non-comprehensive list)](https://github.com/jtamames/SqueezeMeta/wiki/Some-papers-using-SqueezeMeta-(non-comprehensive-list)
 
 ### Downstream analysis of SqueezeMeta results
 - [Loading SqueezeMeta results into Anvi'o](https://github.com/jtamames/SqueezeMeta/wiki/Loading-SQM-results-into-anvi'o)
