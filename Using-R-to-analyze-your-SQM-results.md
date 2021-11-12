@@ -367,7 +367,7 @@ log-fold-change value ≥ 1.5 (more abundant in Italian samples) and the darkest
 ## 2.5. Use other R packages  
 Are you wondering how to use the SQM Object with other packages? Keep on reading!
 
-### 2.5.1. Diferencial abundances with DESeq2  
+### 2.5.1. Differencial abundances with DESeq2  
 Which functions are more abundant in the project? We use the DESeq2 package to analyze which functions are significantly more abundant in Hadza or Italians samples. All you have to do is select the matrix with your data from the SQM object and make a metadata dataframe:
 
 ```R
