@@ -1,4 +1,4 @@
-You can find a list of papers citing SqueezeMeta in [Scopus](https://www.scopus.com/results/citedbyresults.uri?sort=plf-f&cite=2-s2.0-85064410644&src=s&imp=t&sid=defa897185dddb71c0709aeac5bcb522&sot=cite&sdt=a&sl=0&origin=inward&editSaveSearch=&txGid=f47354f76df71c7a51d852405ddb6a48)
+You can find a list of papers citing SqueezeMeta in [PubMed](https://pubmed.ncbi.nlm.nih.gov/?linkname=pubmed_pubmed_citedin&from_uid=30733714)
 
 *  Uritskiy G, DiRuggiero J. Applying Genome-Resolved Metagenomics to Deconvolute the Halophilic Microbiome. Genes (Basel). 2019 Mar 14;10(3):220. doi: [10.3390/genes10030220](http://doi.org/10.3390/genes10030220). PMID: 30875864; PMCID: PMC6471235.
 * Garcia-Grau I, Perez-Villaroya D, Bau D, Gonzalez-Monfort M, Vilella F, Moreno I, Simon C. Taxonomical and Functional Assessment of the Endometrial Microbiota in A Context of Recurrent Reproductive Failure: A Case Report. Pathogens. 2019 Oct 24;8(4):205. doi: [10.3390/pathogens8040205](http://doi.org/10.3390/pathogens8040205). PMID: 31653041; PMCID: PMC6963572.
