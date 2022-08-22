@@ -6,71 +6,71 @@ I will assume that you already installed the  IDBA-UD software and put it somewh
 
 What you need to do is to create a script to run the assembler. Your script will be called by the SqueezeMeta pipeline, as you will see in a moment. The script can be written in any language you want. As I am an old-fashioned, Perl-native man, I will show you my Perl script. A Python one will be very similar. In a demonstration of sheer creativity, I called my script “assembly_idba.pl”, and it looks like this:
 
-`>  #!/usr/bin/perl
->
-> use strict;
->
-> print "Running IDBA assembly\n";
->
-> 	#-- By default, SqueezeMeta will pass the following arguments to your script:
->
-> my $projectdir=$ARGV[0];	# First argument: Directory of the project  
->
-> my $sample=$ARGV[1];		# Second argument: Name of the sample (in sequential mode) or project (in the rest)
->
-> my $par1name=$ARGV[2];		# Third argument: Name of the pair1 file
->
-> my $par2name=$ARGV[3];		# Fourth argument: Name of the pair2 file
->
-> my $numthreads=12;		#-- In addition, we can define other parameters, for instance number of threads
->
-> 	#-- IDBA wants data as an interlaced fasta file
->
-> 	#-- Fortunately, they provide a fq2fa script converting our fastq files to that format
->
-> 	#-- But, our fastq files are gzipped. Therefore first thing is to gunzip them
->
-> 	#-- We define $g1 and $g2 as variables containing the name of the gunzipped files
->       #-- Simply remove the ".gz" extension to get the gunzipped name
->
-> my $g1=$par1name; 
-> $g1=~s/\.gz$//;
-> my $g2=$par2name; 
-> $g2=~s/\.gz$//;
->
-> my $fastafile="temp.fasta";	#-- And we define $fastafile as the resulting interlaced fasta file
->
-> 	#-- Now, we gunzip the files and run the fq2fa script
->
-> my $merge_command="gunzip $par1name; gunzip $par2name; /software/idba/bin/fq2fa --merge $g1 $g2 $fastafile";
-> system($merge_command);
->
-> 	#-- And then we can run the IDBA assembler, just providing the input filename ($fastafile)
->
-> 	#-- We could the desired assembler options to this command line.
->
-> 	#-- For instance, we added the number of threads
->
-> 	#-- The results will be stored in a directory we named "tempidba"
->
-> my $assembly_command="/software/idba/bin/idba -r $fastafile --num_threads $numthreads -o tempidba";
-> system($assembly_command);
->
-> 	#-- Finally, we have to move the resulting fasta file to the "results" directory of the SqueezeMeta project
->
-> 	#-- IDBA names the file "scaffold.fa"
->
-> 	#-- Keep in mind that the file must be named "01.project.fasta"
->
-> my $mv_command="mv tempidba/scaffold.fa $projectdir/results/01.$sample.fasta";
-> system($mv_command);
->
-> #-- To finish, we clean up things we don't need anymore (the temporal directory and fasta files)
->
-> my $rm_command="rm -r tempidba; rm $g1; rm $g2";
-> system($rm_command);
->
-> print "All done here! Have fun!\n";`
+`#!/usr/bin/perl`
+
+ `use strict;`
+
+ `print "Running IDBA assembly\n";`
+
+	`#-- By default, SqueezeMeta will pass the following arguments to your script:`
+
+ `my $projectdir=$ARGV[0];	# First argument: Directory of the project  `
+
+ `my $sample=$ARGV[1];		# Second argument: Name of the sample (in sequential mode) or project (in the rest)`
+
+ `my $par1name=$ARGV[2];		# Third argument: Name of the pair1 file`
+
+ `my $par2name=$ARGV[3];		# Fourth argument: Name of the pair2 file`
+
+ `my $numthreads=12;		#-- In addition, we can define other parameters, for instance number of threads`
+
+ 	`#-- IDBA wants data as an interlaced fasta file`
+
+ 	`#-- Fortunately, they provide a fq2fa script converting our fastq files to that format`
+
+ 	`#-- But, our fastq files are gzipped. Therefore first thing is to gunzip them`
+
+ 	`#-- We define $g1 and $g2 as variables containing the name of the gunzipped files`
+       `#-- Simply remove the ".gz" extension to get the gunzipped name`
+
+ `my $g1=$par1name; `
+ `$g1=~s/\.gz$//;`
+ `my $g2=$par2name; `
+ `$g2=~s/\.gz$//;`
+
+ `my $fastafile="temp.fasta";	#-- And we define $fastafile as the resulting interlaced fasta file`
+
+ 	`#-- Now, we gunzip the files and run the fq2fa script`
+
+ `my $merge_command="gunzip $par1name; gunzip $par2name; /software/idba/bin/fq2fa --merge $g1 $g2 $fastafile";`
+ `system($merge_command);`
+
+ 	`#-- And then we can run the IDBA assembler, just providing the input filename ($fastafile)`
+
+ 	`#-- We could the desired assembler options to this command line.`
+
+ 	`#-- For instance, we added the number of threads`
+
+ 	`#-- The results will be stored in a directory we named "tempidba"`
+
+ `my $assembly_command="/software/idba/bin/idba -r $fastafile --num_threads $numthreads -o tempidba";`
+ `system($assembly_command);`
+
+ 	`#-- Finally, we have to move the resulting fasta file to the "results" directory of the SqueezeMeta project`
+
+ 	`#-- IDBA names the file "scaffold.fa"`
+
+ 	`#-- Keep in mind that the file must be named "01.project.fasta"`
+
+ `my $mv_command="mv tempidba/scaffold.fa $projectdir/results/01.$sample.fasta";`
+ `system($mv_command);`
+
+ `#-- To finish, we clean up things we don't need anymore (the temporal directory and fasta files)`
+
+ `my $rm_command="rm -r tempidba; rm $g1; rm $g2";`
+ `system($rm_command);`
+
+ `print "All done here! Have fun!\n";`
 
 
 Take into account that when SqueezeMeta will call your script, it will pass four arguments: The project directory, the project name, and the read files (two paired-end, gunzipped fastq or fasta files). This is probably all you need to know to call the assembler:
