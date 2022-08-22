@@ -34,6 +34,7 @@ What you need to do is to create a script to run the assembler. Your script will
 >
 > my $g1=$par1name;
 > my $g2=$par2name;
+>
 > $g1=~s/\.gz$//;		#-- Simply remove the ".gz" extension to get the gunzipped name
 >
 > $g2=~s/\.gz$//;
