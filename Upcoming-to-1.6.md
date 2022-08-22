@@ -33,8 +33,10 @@ What you need to do is to create a script to run the assembler. Your script will
 > 	#-- We define $g1 and $g2 as variables containing the name of the gunzipped files
 >       #-- Simply remove the ".gz" extension to get the gunzipped name
 >
-> my $g1=$par1name; $g1=~s/\.gz$//;
-> my $g2=$par2name; $g2=~s/\.gz$//;
+> my $g1=$par1name; 
+> \$g1=~s/\.gz$//;
+> my $g2=$par2name; 
+> \$g2=~s/\.gz$//;
 >
 > my $fastafile="temp.fasta";	#-- And we define $fastafile as the resulting interlaced fasta file
 >
