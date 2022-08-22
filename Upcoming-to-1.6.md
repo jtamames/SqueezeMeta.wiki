@@ -17,6 +17,7 @@ What you need to do is to create a script to run the assembler. Your script will
 > my $projectdir=$ARGV[0];	# First argument: Directory of the project  
 > my $sample=$ARGV[1];		# Second argument: Name of the sample (in sequential mode) or project (in the rest)
 > my $par1name=$ARGV[2];		# Third argument: Name of the pair1 file
+
 > my $par2name=$ARGV[3];		# Fourth argument: Name of the pair2 file
 >
 > my $numthreads=12;		#-- In addition, we can define other parameters, for instance number of threads
@@ -25,13 +26,14 @@ What you need to do is to create a script to run the assembler. Your script will
 >
 > 	#-- Fortunately, they provide a fq2fa script converting our fastq files to that format
 >
-> 	#-- But, our fastq files are gzipped. Therefore first thing if to gunzip them
+> 	#-- But, our fastq files are gzipped. Therefore first thing is to gunzip them
 >
-> 	#-- We define $g1 and $g2 as variaqbles containing the name of the guzipped files
+> 	#-- We define $g1 and $g2 as variables containing the name of the gunzipped files
 >
 > my $g1=$par1name;
 > my $g2=$par2name;
 > $g1=~s/\.gz$//;		#-- Simply remove the ".gz" extension to get the gunzipped name
+>
 > $g2=~s/\.gz$//;
 >
 > my $fastafile="temp.fasta";	#-- And we define $fastafile as the resulting interlaced fasta file
