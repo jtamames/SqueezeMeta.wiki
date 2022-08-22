@@ -15,9 +15,11 @@ What you need to do is to create a script to run the assembler. Your script will
 > 	#-- By default, SqueezeMeta will pass the following arguments to your script:
 >
 > my $projectdir=$ARGV[0];	# First argument: Directory of the project  
+>
 > my $sample=$ARGV[1];		# Second argument: Name of the sample (in sequential mode) or project (in the rest)
+>
 > my $par1name=$ARGV[2];		# Third argument: Name of the pair1 file
-
+>
 > my $par2name=$ARGV[3];		# Fourth argument: Name of the pair2 file
 >
 > my $numthreads=12;		#-- In addition, we can define other parameters, for instance number of threads
