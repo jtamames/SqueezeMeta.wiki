@@ -6,7 +6,7 @@ I will assume that you already installed the  IDBA-UD software and put it somewh
 
 What you need to do is to create a script to run the assembler. Your script will be called by the SqueezeMeta pipeline, as you will see in a moment. The script can be written in any language you want. As I am an old-fashioned, Perl-native man, I will show you my Perl script. A Python one will be very similar. In a demonstration of sheer creativity, I called my script “assembly_idba.pl”, and it looks like this:
 
->  #!/usr/bin/perl
+'>  #!/usr/bin/perl
 >
 > use strict;
 >
@@ -70,7 +70,7 @@ What you need to do is to create a script to run the assembler. Your script will
 > my $rm_command="rm -r tempidba; rm $g1; rm $g2";
 > system($rm_command);
 >
-> print "All done here! Have fun!\n";
+> print "All done here! Have fun!\n";'
 
 
 Take into account that when SqueezeMeta will call your script, it will pass four arguments: The project directory, the project name, and the read files (two paired-end, gunzipped fastq or fasta files). This is probably all you need to know to call the assembler:
