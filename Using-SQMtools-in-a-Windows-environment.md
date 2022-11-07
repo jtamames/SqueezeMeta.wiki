@@ -16,6 +16,9 @@ Installing SQMtools in Rstudio on windows:
 2. Install SQMtools in R studio by going to Tools>Install Packages > "Package Archive File" and select the location of the zip file
 3. You may also need to install some dependencies ggplot2, pathview, data.table,reshape2
 4. Once you have installed SQMtools and the required dependencies activate the libraries in Rstudio – ex. > library(“SQMtools”), etc
+5. Make sure that the installation was correct by trying to load the library into R. Otherwise, as an alternative you can do the following.
+    - Decompress the zip file. You should now have a directory called SQMtools with a structure similar to [this](https://github.com/jtamames/SqueezeMeta/tree/master/lib/SQMtools).
+    - Inside R studio, try `install.packages("C:/xxxx/yyy/zzz/SQMtools", repos = NULL, type = "source")`.
 5. Hopefully there are no errors and you can proceed to loading the SqueezeMeta data using the following
     `your.dataname = loadSQM(“/path/to/your/SqueezeMeta_XXX”)`
 6. Hopefully your SQM object will load into R. this should take a few minutes and print something like this to your screen:
