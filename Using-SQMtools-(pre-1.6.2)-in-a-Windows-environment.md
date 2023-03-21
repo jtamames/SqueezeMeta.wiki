@@ -1,3 +1,10 @@
+NOTE: Since SqueezeMeta/SQMtools v1.6.2, SQMtools can now be installed in Windows/Mac computers using BiocManager, and projects can be easily transferred between computers using sqm2zip.py. Instructions for this can be found in the ReadMe and in the PDF manual. The info below can be useful if you are working with earlier versions of SQMtools.
+
+
+-----------------------------------
+-----------------------------------
+
+
 This document shows the way to install SQMtools in a Windows environment. It was written by Robert Gruninger ([@gruningerrj](https://github.com/gruningerrj)). Thanks a lot Rob!
 
 **How to analyze SqueezeMeta results in Rstudio on Windows**
