@@ -1,3 +1,7 @@
+```
+NOTE: Disparity calculation has changed from 1.7.0 onwards. While the discussion below still applies, the actual disparity values shown will be different from what you would obtain with the new algorithm
+```
+
 Let's take a look at the file contiglog (08.\<project\>.contiglog) from the Hadza example we worked on the SqueezeMeta paper. You can see something like this:
 
 ![](https://github.com/jtamames/SqueezeMeta/blob/images/contigcov.png)
